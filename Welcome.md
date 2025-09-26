@@ -177,7 +177,7 @@ Updates of already-installed titles are handled via patch policies
 ### InfraStructure
 
 
-<img width="1509" height="1053" alt="XoloInfraChart" src="https://github.com/user-attachments/assets/884f657e-ecf1-4507-8240-a8cba666feec" />
+<img width="100%" alt="XoloInfraChart" src="https://github.com/user-attachments/assets/884f657e-ecf1-4507-8240-a8cba666feec" />
 
 
 ## Status
