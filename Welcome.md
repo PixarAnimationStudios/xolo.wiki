@@ -176,7 +176,8 @@ Updates of already-installed titles are handled via patch policies
 
 ### InfraStructure
 
-<img src="images/XoloInfraChart.png" alt="The flowchart of data and processes withing xolo" width="100%">
+
+<img width="1509" height="1053" alt="XoloInfraChart" src="https://github.com/user-attachments/assets/884f657e-ecf1-4507-8240-a8cba666feec" />
 
 
 ## Status
