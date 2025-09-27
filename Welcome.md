@@ -28,8 +28,6 @@
   - [released](#released)
   - [deprecated](#deprecated)
   - [skipped](#skipped)
-- [Contact](#contact)
-- [License](#license)
 
 <!-- /TOC -->
 
@@ -269,16 +267,3 @@ Skipped versions will be automatically deleted within 24 hours, but while they e
   
 [(top)](#welcome)
 
-
-## Contact
-
-Hopefully the [documentation](https://github.com/PixarAnimationStudios/xolo/wiki) is enough to get you going. I'm happy to provide as much assistance as I can, but please be patient if I'm unable to respond quickly. [The 'xolo' channel in Macadmins Slack](https://macadmins.slack.com/archives/C09HN0LTDNY) exists for general discussion, questions, and mutual assistance. 
-
-* [Email](mailto:xolo@pixar.com)
-* [The 'xolo' channel in Macadmins Slack](https://macadmins.slack.com/archives/C09HN0LTDNY) (@glenfarclas17)
-
-## License
-
-Xolo is licensed under the TOMORROW OPEN SOURCE TECHNOLOGY LICENSE 1.0
-
-Please see the LICENSE.txt file at the root of the project source repository.
