@@ -18,7 +18,7 @@
   - [xadm](#xadm)
   - [xoloserver](#xoloserver)
   - [xolo](#xolo)
-  - [InfraStructure](#infrastructure)
+  - [Architecture Chart](#architecture-chart)
 - [Requirements](#requirements)
   - [macOS](#macos)
   - [Client Macs: Jamf Pro Enrollment](#client-macs-jamf-pro-enrollment)
@@ -130,7 +130,7 @@ Xolo is made of three parts:
 - Save a copy of the latest version of the `xolo` command, for deployment to managed macs.
 - And More!
 
-`xadm` is written in ruby for use on macOS, and shares the core of its code with `xoloserver`. The 'to-be-removed'OS-supplied ruby is too old, so you will need to install at least version 2.7. It is only needed by the developers and administrators who will be performing the actions listed above. Most managed macs won't need it.
+`xadm` is written in ruby for use on macOS, and shares the core of its code with `xoloserver`. See [Requirements](#requirements) below.
 
 `xadm` only communicates with the Xolo Server via HTTPS, not with any other parts of the system.
 
@@ -143,15 +143,16 @@ Xolo is made of three parts:
 - The interface between `xadm` and the Jamf Title Editor and Jamf Pro
 - Local storage of configuration and metadata about titles and versions
 - Authentication (via Jamf Pro account groups) for users of `xadm` and xadm's server-admin commands. 
-- Management of all titles and patches in the Title Editor
-- Management of all Policies, PatchPolicies, PatchSoftwareTitles, ComputerGroups, ExtensionAttributes, etc, In Jamf Pro.
+- Management of all xolo-related titles and patches in the Title Editor
+- Management of all xolo-related objects In Jamf Pro.
+  - Policies, PatchPolicies, PatchSoftwareTitles, ComputerGroups, Scripts, ExtensionAttributes, etc
 - A per-title changelog storing all changes to a title and any of its versions
 - Automatic package signing, if desired
 - Alerts via arbitrary command-line tool (e.g. a tool to send messages to a Slack Channel) or email
 - Package uploads via the Jamf Pro API or an arbitrary command-line tool
 - Automated cleanup of skipped and deprecated versions, nags about long-unreleased pilot versions.
 
-`xoloserver` is written in ruby for use on macOS, and shares the core of its code with `xadm`. The 'to-be-removed'OS-supplied ruby is too old, so you will need to install at least version 2.7. It is only needed on the machine running the Xolo server.
+`xoloserver` is written in ruby for use on macOS, and shares the core of its code with `xadm`. See [Requirements](#requirements) below.
 
 [(top)](#welcome)
 
@@ -161,7 +162,7 @@ Xolo is made of three parts:
 
 It can: 
 
-- Install the currently released version of a title, or a specific version
+- Manually Install the currently released version of a title, or a specific version
 - Uninstall a title, if the title is uninstallable
 - Install any pending updates available via a patch policy
 - List available titles, and installed titles
@@ -187,7 +188,7 @@ Initial installs are handled by regular policies, updates of already-installed t
 
 All parts of Xolo are built to run on macOS.
 
-Since the purpose of Xolo is to build, deploy, and manage software for Macs, this makes some sense. The server needs to be able to run various package-related tools that are built into macOS, e.g. `productsign`. Since `xadm`, is used to manage software for Macs, it assumes its being used by a Mac developer or Sys Admin on a Mac.
+Since the purpose of Xolo is to build, deploy, and manage software for Macs, this makes some sense. The server needs to be able to run various package-related tools that are built into macOS, e.g. `pkgbuild` and `productsign`. Since `xadm`, is used to manage software for Macs, it assumes its being used by a Mac developer or Sys Admin on a Mac.
 
 All parts have been tested with recent versions of macOS, including 13 Ventura, 14 Sonoma, 15 Sequoia, and 26 Tahoe.
 
@@ -204,11 +205,11 @@ Note that `xolo` is not required for basic automated install and update function
 > TL;DR <br/>
 > `xoloserver` requires ruby 2.7 or higher. `xadm` will run in the OS-supplied ruby 2.6, but it is highly discouraged.
 
-Apple announced in 2019 that Ruby, along with Python and Perl, would be removed from macOS 'in a future release'. That happened for Python a few years later, but as of macOS 26 Tahoe, old versions of Ruby and Perl are still part of the OS. Apple discourages the use of these tools for development or production purpses.
+Apple announced in 2019 that Ruby, along with Python and Perl, would be removed from macOS 'in a future release'. That happened for Python a few years later, but as of macOS 26 Tahoe, old versions of Ruby and Perl are still part of the OS. Apple discourages the use of these tools for development or production purposes.
 
 While `xadm` will work with the OS ruby, it is not recommended - Apple could remove it at any point.
 
-Using the OS ruby with `xoloserver` will not work, ruby 2.7 or higher is required.
+The OS ruby will not work with `xoloserver`, ruby 2.7 or higher is required.
 
 Both have been tested with ruby 3.3, but should work fine with 3.4 (the current release as of Sept. 2025)
 
