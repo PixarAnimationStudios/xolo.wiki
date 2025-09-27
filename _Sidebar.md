@@ -2,6 +2,7 @@
 * [Welcome](Welcome)
 * [Setting up `xoloserver`](Installing-xoloserver)
 * [Installing `xadm`](Installing-xadm)
+* [Glossary](Glossary)
 * [Help Output](README-HELP-OUTPUT)
 * [API](README-API)
 * [Contact](Contact)
