@@ -183,7 +183,8 @@ Initial installs are handled by regular policies, updates of already-installed t
 
 ### InfraStructure
 
-<img src="images/XoloInfraChart.png" alt="The flowchart of data and processes withing xolo" width="100%">
+
+<img width="100%" alt="XoloInfraChart" src="https://github.com/user-attachments/assets/884f657e-ecf1-4507-8240-a8cba666feec" />
 
 [(top)](#welcome)
 
