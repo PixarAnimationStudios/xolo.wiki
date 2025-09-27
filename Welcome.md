@@ -23,11 +23,6 @@
   - [macOS](#macos)
   - [Client Macs: Jamf Pro Enrollment](#client-macs-jamf-pro-enrollment)
   - [xadm and xoloserver: Ruby 2.7 or higher](#xadm-and-xoloserver-ruby-27-or-higher)
-- [Version Status](#version-status)
-  - [pilot](#pilot)
-  - [released](#released)
-  - [deprecated](#deprecated)
-  - [skipped](#skipped)
 
 <!-- /TOC -->
 
@@ -179,7 +174,7 @@ Initial installs are handled by regular policies, updates of already-installed t
 
 [(top)](#welcome)
 
-### InfraStructure
+### Architecture Chart
 
 
 <img width="100%" alt="XoloInfraChart" src="https://github.com/user-attachments/assets/884f657e-ecf1-4507-8240-a8cba666feec" />
@@ -219,51 +214,5 @@ Both have been tested with ruby 3.3, but should work fine with 3.4 (the current 
 
 There are many ways to install a newer ruby, the most common of which is [homebrew](https://brew.sh). 
 
-[(top)](#welcome)
-
-## Version Status
-
-As a version spends time in Xolo, its status will change. Here are the statuses and a brief description of each. 
-
-### pilot
-
-When a version is first added to Xolo, it's considered to be 'in pilot'. Pilot versions are not yet approved for general deployment, but can be manually or automatically installed (i.e. 'piloted') on some machines for testing purposes.
-
-The primary purpose of piloting is not to test the software being installed, but to test the deployent and installation process itself. It is _very_ unwise to automate the release of newly added versions without at least a few pilot installs first.
-
-Each version can be assigned one or more 'pilot-groups'. The version will automatically be installed or updated on group members as soon as the version is added (usually at the next 'checkin'). 
-
-By default, new versions inherit the pilot groups of the previous version, but they don't have to, each version can have different pilot groups.
-
-Even without a pilot group, any pilot version can be manually installed on a non-excluded Mac via MDM using `xadm deploy` (if the package type is correct) or via a policy by ssh'ing to the target machine, and running `sudo xolo install title version`
-
-### released
-
-Once a package has been piloted and is ready for general deployment, it is released, making it available to the general population of Macs (all those not excluded). A title can have only one released version at a time.
-
-The version will automatically be updated on all machines eligible as soon as the version is released (usually at the next 'checkin'). 
-
-If a machine doesn't yet have the title installed, but is a member of the title's 'release-groups' then it will be automtically installed.
-
-> NOTE:<br/>
-> Xolo's concept of 'released' is different from that between Jamf Pro and its Patch Sources (like the Title Editor).<br/>
-> <br/>
-> Whenever Jamf Pro becomes aware of a new version being available from a patch source, it may call that 'released', as in 'released from the publisher'
-> However when that happens to a Xolo version, it's status in Xolo us 'pilot', until someone runs `xadm release`
-
-### deprecated
-
-A version that was once released, but has been superceded by a newer version of it's title being released.
-
-Deprecated versions are still installable, and you can even re-release them (called 'rolling back') though that may be unwise depending on the software itself.
-
-Deprecated versions will be automatically deleted after some period of time, by default 90 days after deprecation.
-
-### skipped
-
-A version that is older than the currently released one for its title, but was never released itself. 
-
-Skipped versions will be automatically deleted within 24 hours, but while they exist, you can roll back to them.
-  
 [(top)](#welcome)
 
