@@ -1,0 +1,6 @@
+* [Home](home)
+* [Welcome](Welcome)
+* [Setting up `xoloserver`](Installing_xoloserver)
+* [Installing `xadm`](Installing_xadm)
+* [Help Output](Help_output)
+* [API](API)
