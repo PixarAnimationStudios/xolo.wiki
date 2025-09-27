@@ -19,7 +19,11 @@
   - [xoloserver](#xoloserver)
   - [xolo](#xolo)
   - [InfraStructure](#infrastructure)
-- [Status](#status)
+- [Requirements](#requirements)
+  - [macOS](#macos)
+  - [Client Macs: Jamf Pro Enrollment](#client-macs-jamf-pro-enrollment)
+  - [xadm and xoloserver: Ruby 2.7 or higher](#xadm-and-xoloserver-ruby-27-or-higher)
+- [Version Status](#version-status)
   - [pilot](#pilot)
   - [released](#released)
   - [deprecated](#deprecated)
@@ -76,7 +80,7 @@ In version 2, we plan to implement this feature using:
 ## History
 
 ### depot and d2
-Nearly 430 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
+Nearly 40 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
 
 ### PuppyTime!
 d2 was useful as far it went, but Macs aren't Linux, and d2 couldn't handle the installation of .pkg's, especially those requiring a reboot. To deal with those, Pixar's Mac team created PuppyTime! - a system that could install .pkgs from a server, and if they needed a reboot, would queue them to be installed at the next logout. 
@@ -86,24 +90,24 @@ During logout installation, something had to be displayed on the screen, or the 
 ### d3
 By 2008 the original developer of d2 had left, and d2's sustainability for the Macs was waning. Also, the world of Mac Sys Admins was changing to become what it is today. In 2009 the Pixar Mac team starting looking at third-party tools that might replace d2.  
 
-Nothing seemed to be an exact fit for our needs, but the Casper Suite from JAMF Software seemed promising, and offered other tools very similar to our own home-grown Mac infrastructure. We realized that with a little customization, Casper could provide the features we wanted.  The first version of d3 was created in 2010 to add those features. 
+Nothing seemed to be an exact fit for our needs, but the Casper Suite from JAMF Software seemed promising, and offered other tools very similar to our own home-grown Mac infrastructure. We realized that with a little customization, Casper could provide the features we wanted.  The first version of d3 was created in 2009-2010 to add those features. 
 
-The second version of d3, which utilised the newly-released Casper REST API, was presented at the 2012 JAMF Nation User Conference in Minneapolis. One of the first questions from the audience was "Is it open-sourced?", to which we had to say no. 
+The second version of d3, which utilized the newly-released Casper REST API, was presented at the 2012 JAMF Nation User Conference in Minneapolis. One of the first questions from the audience was "Is it open-sourced?", to which we had to say no. 
 
 ### open-source
 Work then began on the third version of d3 with a goal of enhancing its features and refactoring the code-base for eventual open-source release. The first step towards that goal was the 2014 release of [ruby-jss](https://github.com/PixarAnimationStudios/ruby-jss), a Ruby module which provides quick-and-easy access to the Jamf Pro REST APIs.
 
 ruby-jss was created specifically as the API connection for d3, but has become useful in it's own right for all of our access to the API and is widely used by other Jamf Pro customers. 
 
-d3 itself took another 18 months before the first upload to [github](https://github.com/PixarAnimationStudios/depot3). 
+d3 itself took another 18 months before the first upload to Github. 
 
 ### Jamf's Patch Management
-In 2016, Jamf released its built-in Patch Management system for Jamf Pro. In 2017 Jamf Patch became accessible via the API(s) and we started our first investigation into d3 version 4, to be based on Jamf Patch. 
+In 2016, Jamf released its built-in Patch Management system for Jamf Pro. Jamf Patch soob became accessible via the API(s) and we started our first investigation into d3 version 4, to be built around Jamf Patch. 
 
 The underlying paradigms used by d3 and Jamf Patch are significantly different, so it quickly became obvious that this would be a complete re-write. Work sputtered on here and there, but d3 wasn't 'broken' so there was no rush to fix it.
 
 ### The world stops for years
-Then in 2020 the world had this little 3+ year-long hiccup called Covid-19. Due to the need for complete WorkFromHome, we forked d3, and did some fast and drastic things to it to make it work in our new dispersed work-world. The version 4 rewrite was ignored.
+Then in 2020 the world had this little 3+ year-long hiccup called Covid-19. Due to the need for complete WorkFromHome, we forked a local-only d3, and did some fast and drastic things to it to make it work in our new dispersed work-world. The version 4 rewrite was ignored.
 
 ### Age creeps in
 By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured, and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewite - and to spur us along, we gave it a new name: Xolo.
@@ -137,6 +141,8 @@ Xolo is made of three parts:
 
 `xadm` only communicates with the Xolo Server via HTTPS, not with any other parts of the system.
 
+[(top)](#welcome)
+
 ### xoloserver
 
 `xoloserver` is the HTTPS server at the heart of Xolo. It provides:
@@ -154,6 +160,8 @@ Xolo is made of three parts:
 
 `xoloserver` is written in ruby for use on macOS, and shares the core of its code with `xadm`. The 'to-be-removed'OS-supplied ruby is too old, so you will need to install at least version 2.7. It is only needed on the machine running the Xolo server.
 
+[(top)](#welcome)
+
 ### xolo
 
 `xolo` is the command-line tool for working with Xolo titles and versions on managed macs. Fundamentally it is a wrapper around the 'jamf' binary, mostly running `jamf policy -trigger ...`  
@@ -167,10 +175,9 @@ It can:
 - Show detailed info about a title or a version
 - Expire (uninstall) titles that haven't been used in a defined period of time
 
-Updates of already-installed titles are handled via patch policies
+Initial installs are handled by regular policies, updates of already-installed titles are handled via patch policies
 
-
-`xolo` is a single file written in zsh. A copy of it can be saved to disk using `xadm` and from there be deployed to all managed macs. Yes, since xolo titles are all just jamf policies under the hood, you can use xolo to deploy xolo!
+`xolo` is a single file written in zsh. A copy of it can be saved to disk using `xadm` and from there be deployed to all managed macs. Yes, since xolo titles are all just jamf policies under the hood, you can use Xolo to deploy xolo!
 
 [(top)](#welcome)
 
@@ -178,8 +185,44 @@ Updates of already-installed titles are handled via patch policies
 
 <img src="images/XoloInfraChart.png" alt="The flowchart of data and processes withing xolo" width="100%">
 
+[(top)](#welcome)
 
-## Status
+## Requirements
+
+### macOS
+
+All parts of Xolo are built to run on macOS.
+
+Since the purpose of Xolo is to build, deploy, and manage software for Macs, this makes some sense. The server needs to be able to run various package-related tools that are built into macOS, e.g. `productsign`. Since `xadm`, is used to manage software for Macs, it assumes its being used by a Mac developer or Sys Admin on a Mac.
+
+All parts have been tested with recent versions of macOS, including 13 Ventura, 14 Sonoma, 15 Sequoia, and 26 Tahoe.
+
+### Client Macs: Jamf Pro Enrollment
+
+The client tool `xolo` is a zsh script and will run in macOS with no external dependencies.
+
+Client Macs running `xolo` must be enrolled in Jamf pro, since `xolo` is a wrapper around standardized `jamf` binary commands.
+
+Note that `xolo` is not required for basic automated install and update functionality for Xolo titles. They will happen naturally via Jamf processes. However some functions, e.g. expiration, do require `xolo`.
+
+### xadm and xoloserver: Ruby 2.7 or higher 
+
+> TL;DR <br/>
+> `xoloserver` requires ruby 2.7 or higher. `xadm` will run in the OS-supplied ruby 2.6, but it is highly discouraged.
+
+Apple announced in 2019 that Ruby, along with Python and Perl, would be removed from macOS 'in a future release'. That happened for Python a few years later, but as of macOS 26 Tahoe, old versions of Ruby and Perl are still part of the OS. Apple discourages the use of these tools for development or production purpses.
+
+While `xadm` will work with the OS ruby, it is not recommended - Apple could remove it at any point.
+
+Using the OS ruby with `xoloserver` will not work, ruby 2.7 or higher is required.
+
+Both have been tested with ruby 3.3, but should work fine with 3.4 (the current release as of Sept. 2025)
+
+There are many ways to install a newer ruby, the most common of which is [homebrew](https://brew.sh). 
+
+[(top)](#welcome)
+
+## Version Status
 
 As a version spends time in Xolo, its status will change. Here are the statuses and a brief description of each. 
 
@@ -228,10 +271,10 @@ Skipped versions will be automatically deleted within 24 hours, but while they e
 
 ## Contact
 
-Hopefully the [documentation](https://github.com/PixarAnimationStudios/xolo/wiki) is enough to get you going. I'm happy to provide as much assistance as I can, but please be patient if I'm unable to respond quickly. The [#xolo channel in Slack](https://macadmins.slack.com/messages/#d3/) exists for general discussion, questions, and mutual assistance. Remember, this is the first version released outside of our environment.
+Hopefully the [documentation](https://github.com/PixarAnimationStudios/xolo/wiki) is enough to get you going. I'm happy to provide as much assistance as I can, but please be patient if I'm unable to respond quickly. [The 'xolo' channel in Macadmins Slack](https://macadmins.slack.com/archives/C09HN0LTDNY) exists for general discussion, questions, and mutual assistance. 
 
 * [Email](mailto:xolo@pixar.com)
-* [Macadmins Slack Channel](https://macadmins.slack.com/messages/#xolo/) (@glenfarclas17)
+* [The 'xolo' channel in Macadmins Slack](https://macadmins.slack.com/archives/C09HN0LTDNY) (@glenfarclas17)
 
 ## License
 
