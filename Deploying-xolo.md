@@ -94,7 +94,7 @@ If you have an installer signing certificate installed in your keychain, add the
 ```bash
 /usr/bin/pkgbuild \
   --root '/path/to/new/root/folder' \
-  --identifier 'com.pixar.xolo' \
+  --identifier 'com.pixar.xoloclient' \
   --version $(xadm --version) \
   --install-location / \
   /tmp/xoloclient-component.pkg
@@ -109,7 +109,7 @@ If your xoloserver is configured to sign packages, it will sign this one, but no
 ```bash
 /usr/bin/productbuild \
   --component /tmp/xoloclient-component.pkg \
-  --identifier 'com.pixar.xolo' \
+  --identifier 'com.pixar.xoloclient' \
   --version $(xadm --version) \
   --install-location / \
   /tmp/xoloclient.pkg 
