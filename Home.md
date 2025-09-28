@@ -32,4 +32,6 @@ which provides a ruby SDK for interacting with the
 roviding a ruby SDK for interacting with the 
 [REST API of the Title Editor](https://developer.jamf.com/jamf-pro/reference/gettokenclaims).
 
+This wiki is still under construction. More documentation is on the way!  Until then feel free to reach out! See the [Contact Info](Contact).
+
 > "Xolo" is the short name for the Mexican hairless dog breed ['xoloitzcuintle'](https://en.wikipedia.org/wiki/Xoloitzcuintle) (show-low-itz-kwint-leh), as personified by Dante in the 2017 Pixar film _Coco_.
