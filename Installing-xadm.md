@@ -13,7 +13,7 @@ Everyone who will be managing titles and versions with in Xolo needs to install 
 
 ## Install the xolo-admin gem
 
-- `gem install xolo-server`
+- `gem install xolo-admin`
     - Add cli-options as needed for your ruby installation (see `gem help install`)
     - This should install all dependencies
     - By default, the `xadm` executable will probably go into /usr/local/bin
