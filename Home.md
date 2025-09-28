@@ -5,7 +5,7 @@
 Xolo (sorta pronounced 'show-low') is an https server and set of tools for macOS that provide command-line access and automation to the package deployment and patch management aspects of [Jamf Pro](https://www.jamf.com/products/jamf-pro/) and the [Jamf Title Editor](https://learn.jamf.com/en-US/bundle/title-editor/page/About_Title_Editor.html). It enhances Jamf Pro's abilities in many ways:
 
 - Management of titles and versions/patches is scriptable and automatable, allowing developers and admins to integrate with CI/CD workflows.
-- Simplifies and standardizes the complex, multistep manual process of managing titles and patches using the Title Editor and Patch Management web apps.
+- Simplifies and standardizes the complex, multistep manual process of managing titles and patches using the Title Editor and Jamf Pro web apps.
 - Developers and admins do not need direct access to the Jamf Pro or Title Editor web apps.
 - Client installs and other tasks can be performed from admin Macs via MDM, or remotely via ssh
 - Automated pre-release piloting of new versions/patches
