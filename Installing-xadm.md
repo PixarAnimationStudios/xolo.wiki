@@ -4,6 +4,15 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 
 Everyone who will be managing titles and versions with in Xolo needs to install `xadm` on their macs.
 
+<!-- TOC -->
+
+- [Install ruby 2.7 or higher](#install-ruby-27-or-higher)
+- [Install the xolo-admin gem](#install-the-xolo-admin-gem)
+- [Configure xadm](#configure-xadm)
+- [Use xadm](#use-xadm)
+
+<!-- /TOC -->
+
 ## Install ruby 2.7 or higher
 
 - While `xadm` will work with the OS-supplied version of ruby, it isn't recommended.

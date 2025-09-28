@@ -2,6 +2,23 @@
 
 These instructions are pretty barebones to start with. They'll be expanded as more folks install and use Xolo.
 
+<!-- TOC -->
+
+- [Create a Jamf Pro service account](#create-a-jamf-pro-service-account)
+- [Create a Title Editor service account](#create-a-title-editor-service-account)
+- [Configure Jamf Pro to see your Title Editor instance as an External Patch Source](#configure-jamf-pro-to-see-your-title-editor-instance-as-an-external-patch-source)
+- [Find a Mac to host the server](#find-a-mac-to-host-the-server)
+- [Get your SSL certificate and key](#get-your-ssl-certificate-and-key)
+- [Get your package-signing identity from developer.apple.com](#get-your-package-signing-identity-from-developerapplecom)
+- [Install the package-signing keychain on the Xolo server](#install-the-package-signing-keychain-on-the-xolo-server)
+- [Install ruby 2.7 or higher](#install-ruby-27-or-higher)
+- [Install the xolo-server gem](#install-the-xolo-server-gem)
+- [Configure the xoloserver](#configure-the-xoloserver)
+  - [Sensitive values in xoloserver config](#sensitive-values-in-xoloserver-config)
+- [Install a LaunchDaemon plist to run the server automatically.](#install-a-launchdaemon-plist-to-run-the-server-automatically)
+- [Run the server!](#run-the-server)
+
+<!-- /TOC -->
 ## Create a Jamf Pro service account
 
 - This is a Jamf Acct acct that will be used by the xoloserver to connect to the Jamf Pro APIs
