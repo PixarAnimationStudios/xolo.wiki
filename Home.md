@@ -29,7 +29,7 @@ which provides a ruby SDK for interacting with the
 [REST APIs of Jamf Pro](https://developer.jamf.com/jamf-pro/reference/classic-api)
 
 - [windoo](http://github.com/PixarAnimationStudios/windoo), 
-roviding a ruby SDK for interacting with the 
+providing a ruby SDK for interacting with the 
 [REST API of the Title Editor](https://developer.jamf.com/jamf-pro/reference/gettokenclaims).
 
 This wiki is still under construction. More documentation is on the way!  Until then feel free to reach out! See the [Contact Info](Contact).
