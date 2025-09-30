@@ -4,7 +4,8 @@
 
 - [What is Xolo?](#what-is-xolo)
   - [What Xolo isn't](#what-xolo-isnt)
-    - [Jamf's 'App Installers'](#jamfs-app-installers)
+    - [Jamf's App Installers](#jamfs-app-installers)
+    - [Jamf Auto Update](#jamf-auto-update)
     - [Automatic retrieval of 3rd party software packages.](#automatic-retrieval-of-3rd-party-software-packages)
 - [History](#history)
   - [depot and d2](#depot-and-d2)
@@ -46,7 +47,7 @@ Xolo is the latest, renamed, version of 'd3', Pixar's original Jamf-based deploy
 
 ### What Xolo isn't
 
-#### Jamf's 'App Installers'
+#### Jamf's App Installers
 
 The 'App Installers' feature of cloud-based Jamf Pro instances provides a way to deploy from a list of curated, pre-built software packages to managed Macs via MDM. 
 
@@ -55,6 +56,12 @@ Xolo's primary aim is easy, automatable deployment and management of in-house so
 While Xolo can deploy appropriately-built packages via MDM, it primarily uses standard Jamf Pro policies and patch-policies.
 
 Xolo works with both on-prem and cloud-based Jamf Pro instances.
+
+#### Jamf Auto Update
+
+Similiar to App Installers, Auto Update provides deployment and management from a larger list of curated, pre-built packages. 
+
+Also `xolo` on managed Macs is just a single straightforward zsh script, wrapping around the `jamf policy` command.
 
 ####  Automatic retrieval of 3rd party software packages.
 
