@@ -193,7 +193,7 @@ To enable expiration:
 - Set an expiration period (number of days of disuse) for the title with `--expiration` 
 - Set one or more paths to executables that must be used within the expiration period, with `--expire-paths`
 
-Xolo's definition of 'usage' is based on the OS's `kMDItemLastUsedDate` which is the last time a thing was opened via LaunchServices (double-click, the 'open' command, a URL, etc).
+Xolo's definition of 'usage' is based on the OS's `kMDItemLastUsedDate` which is the last time a thing was opened via LaunchServices (double-click, the 'open' command, a URL, etc). This might be problematic for folks who never quit Apps, so beware.
 
 [ [ToC](#toc) ]
 
