@@ -5,6 +5,7 @@
 * [Installing `xadm`](Installing-xadm)
 * [Deploying `xolo`](Deploying-xolo)
 * [Glossary](Glossary)
+* [What Xolo Does](What-Xolo-Does)
 * [Help Output](README-HELP-OUTPUT)
 * [API](README-API)
 * [Contact](Contact)
