@@ -10,7 +10,7 @@ Because Xolo sits on top of Jamf's own deployment and patch management, you can 
 
 Here's how!
 
-(this is also a simple tutorial for deploying anythig with Xolo)
+(this is also a simple tutorial for deploying anything with Xolo)
 
 <!-- TOC -->
 

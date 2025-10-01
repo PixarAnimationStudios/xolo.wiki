@@ -4,7 +4,8 @@
 
 - [What is Xolo?](#what-is-xolo)
   - [What Xolo isn't](#what-xolo-isnt)
-    - [Jamf's 'App Installers'](#jamfs-app-installers)
+    - [Jamf's App Installers](#jamfs-app-installers)
+    - [Jamf Auto Update](#jamf-auto-update)
     - [Automatic retrieval of 3rd party software packages.](#automatic-retrieval-of-3rd-party-software-packages)
 - [History](#history)
   - [depot and d2](#depot-and-d2)
@@ -46,7 +47,7 @@ Xolo is the latest, renamed, version of 'd3', Pixar's original Jamf-based deploy
 
 ### What Xolo isn't
 
-#### Jamf's 'App Installers'
+#### Jamf's App Installers
 
 The 'App Installers' feature of cloud-based Jamf Pro instances provides a way to deploy from a list of curated, pre-built software packages to managed Macs via MDM. 
 
@@ -55,6 +56,12 @@ Xolo's primary aim is easy, automatable deployment and management of in-house so
 While Xolo can deploy appropriately-built packages via MDM, it primarily uses standard Jamf Pro policies and patch-policies.
 
 Xolo works with both on-prem and cloud-based Jamf Pro instances.
+
+#### Jamf Auto Update
+
+Similiar to App Installers, Auto Update provides deployment and management from a larger list of curated, pre-built packages. 
+
+Also `xolo` on managed Macs is just a single straightforward zsh script, wrapping around the `jamf policy` command.
 
 ####  Automatic retrieval of 3rd party software packages.
 
@@ -103,7 +110,7 @@ The underlying paradigms used by d3 and Jamf Patch are significantly different, 
 Then in 2020 the world had this little 3+ year-long hiccup called Covid-19. Due to the need for complete WorkFromHome, we forked a local-only d3, and did some fast and drastic things to it to make it work in our new dispersed work-world. The version 4 rewrite was ignored.
 
 ### Age creeps in
-By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured, and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewite - and to spur us along, we gave it a new name: Xolo.
+By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured, and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewrite, and to spur us along, we gave it a new name: Xolo.
 
 [(top)](#welcome)
 
