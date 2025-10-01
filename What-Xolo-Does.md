@@ -1,6 +1,6 @@
 # What Xolo actually does
 
-These are the objects one would have to create and maintain in the Title Editor and Jamf Pro GUI WebApps to manage xolo titles and versions manually. Xolo merely provides command-line-based automation and standardized names and processes for these actions. This makes doing so feasible at the scale of hundreds of titles, many of which are updated daily by developer workflows.
+These are the objects one would have to create and maintain in the Title Editor and Jamf Pro GUI WebApps to manage Xolo titles and versions manually. Xolo merely provides command-line-based automation and standardized names and processes for these actions. This makes doing so feasible at the scale of hundreds of titles, many of which are updated daily by developer workflows.
 
 In the Title Editor, Xolo just maintains the titles and versions as defined.
 
@@ -56,8 +56,8 @@ Titles and versions (called 'patches' in the Title Editor) are maintained as-is 
 
 - version, order, release date, minimum os, reboot, standalone
 - killapps - identifying apps that must be quit in order to install this version
-- component criteria (identifying macs with this version installed)
-- capability criteria (identifying macs that can run/install this version)
+- component criteria - identifying macs with this version installed
+- capability criteria - identifying macs that can run/install this version
 
 ## In Jamf Pro
 
@@ -110,7 +110,7 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 #### If the title is uninstallable
 
 - An uninstall script named 'xolo-_title_-uninstall'
-  - Either a custom script, or one based on the pkutil file data
+  - Either a custom script, or one based on the `pkgutil` file data
 - A policy named 'xolo-_title_-uninstall' that runs that script
   - With a custom trigger of the same name
   - Targets: Macs with the title installed
@@ -118,9 +118,9 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 
 #### If the title is expirable
 
-- A policy named 'xolo-_title_-expire' that runs 'xolo expire _title_' on the clients daily
+- A policy named 'xolo-_title_-expire' that runs `xolo expire _title_` on the clients daily
   - With a custom trigger of the same name
-  - Targets: macs with the title installed
+  - Targets: Macs with the title installed
   - Exclusions: Macs in any excluded group, or in the server's "forced_exclusions" group
 
 ### For each Version
