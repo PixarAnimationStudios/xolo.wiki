@@ -2,6 +2,29 @@
 
 In no particular order...
 
+<a id="toc"></a>
+<!-- TOC -->
+
+- [Package Signing](#package-signing)
+  - [Don't forget to Sign Your Apps!](#dont-forget-to-sign-your-apps)
+- [Pilot, Release, and Excluded Groups](#pilot-release-and-excluded-groups)
+  - [Pilot Groups](#pilot-groups)
+  - [Release Groups](#release-groups)
+  - [Excluded Groups](#excluded-groups)
+- [Releasing to all computers](#releasing-to-all-computers)
+- [Self Service](#self-service)
+- [Freezing and Thawing](#freezing-and-thawing)
+- [MDM deployment](#mdm-deployment)
+- [Changelog](#changelog)
+- [JSON output](#json-output)
+- [Xolo Server API](#xolo-server-api)
+- [Uninstallation](#uninstallation)
+- [Expiration](#expiration)
+- [Automated Cleanup](#automated-cleanup)
+- [Improved Handling of Third Party Titles Coming in v2](#improved-handling-of-third-party-titles-coming-in-v2)
+
+<!-- /TOC -->
+
 ## Package Signing
 
 The Xolo server can be configured to automatically sign .pkg files uploaded to it, unless it is already signed with a valid signature (by you or the publisher). Doing so will use the same keychain and identiry that it uses to sign the `xolo-client-data.pkg`.
@@ -14,12 +37,15 @@ NOTE: While it may seem insecure to allow the server to sign pkgs, consider:
   
 If this feature olks using xadm do not need to sign their .pkgs. However...
 
+
+
 ### Don't forget to Sign Your Apps!
 
 While Xolo will sign your .pkg files, it cannot do anything with the contents of those packages. 
 
 If you are installing any apps or other executables that require signing, you probably need to sign them with an appropriate Application signing identity. Xolo will also not sign any embedded component packages. While signing component packages may not be totally necessary, it helps ensure secure package deployment. 
 
+[ [ToC](#toc) ]
 
 ## Pilot, Release, and Excluded Groups
 
@@ -54,6 +80,7 @@ In addition to the excluded groups defined per title, the Xolo server can be con
 
 Computers that are 'frozen' for a title are also excluded from all policies related to the title.
 
+[ [ToC](#toc) ]
 
 ## Releasing to all computers
 
@@ -69,6 +96,8 @@ If so, and you try to set a title's --release-groups to "all" you'll get an erro
 
 NOTE: Items in Self Service are available to all except the excluded groups, and do not require approval.
 
+[ [ToC](#toc) ]
+
 ## Self Service
 
 Titles can be made to appear in Self Service using xadm, in a specific Category and with an icon (transparent PNG strongly preferred).
@@ -77,6 +106,8 @@ When a title is configured to be in Self Service, only the currently-released ve
 
 It will be visible to all computers that are not excluded, so if you need to limit who can see it, be sure to exclude all who should not see it.
 
+[ [ToC](#toc) ]
+
 ## Freezing and Thawing
 
 To 'freeze' a computer or computer group for a title, you use `xadm` and provide the names of the computers or groups. 
@@ -84,6 +115,8 @@ To 'freeze' a computer or computer group for a title, you use `xadm` and provide
 Once frozen, whatever version they have currently installed will remain - all updates of the title will be ignored until they are 'thawed' for that title. This means if you freeze a computer that doesn't have the title installed yet, it will never get installed.
 
 This is useful when one or more teams using your software need to be locked in to a specific version for some time, while you continue to develop, pilot, and release new versions to the rest of the organization.
+
+[ [ToC](#toc) ]
 
 ## MDM deployment
 
@@ -95,15 +128,21 @@ The MDM command to install the package will be queued up by Jamf Pro, and will h
 
 Note: Any automatic installations will already happen anywhere on the internet, without the need for MDM deployment, be that initial installation via membership in pilot or release groups or updates on any machine with a title already installed
 
+[ [ToC](#toc) ]
+
 ## Changelog
 
 The Xolo server maintains a change log of all changes to a title and its versions. See `xadm help changelog`
+
+[ [ToC](#toc) ]
 
 ## JSON output
 
 When using xadm to display info, reports, or lists of any kind, use the --json  global option to get formatted JSON output, rather than text for human eyes. 
 
 This can be useful when automating the use of xadm. 
+
+[ [ToC](#toc) ]
 
 ## Xolo Server API
 
@@ -114,6 +153,8 @@ There may be times when you want to access the server using those endpoints your
 While doing so is not explicitly supported, the [API documentation](README-API) should help you do that if needed.
 
 Since you'll be replicating some of what xadm does, feel free to look at the xolo-admin code, to see how it does its thing.
+
+[ [ToC](#toc) ]
 
 ## Uninstallation
 
@@ -133,6 +174,8 @@ In either case. the end result of the uninstall script should be that the title'
 
 NOTE: While uninstallation is required for a title to be 'expirable', for the most part, uninstall scripts are not needed. Please be sure it is needed before adding one.
 
+[ [ToC](#toc) ]
+
 ## Expiration
 
 Like its predecessor d3, Xolo can uninstall titles when they haven't been used in some period of time. 
@@ -144,6 +187,8 @@ To enable expiration:
 - Set one or more paths to executables that must be used within the expiration period, with `--expire-paths`
 
 Xolo's definition of 'usage' is based on the OS's `kMDItemLastUsedDate` which is the last time a thing was opened via LaunchServices (double-click, the 'open' command, a URL, etc).
+
+[ [ToC](#toc) ]
 
 ## Automated Cleanup
 
@@ -160,24 +205,23 @@ Every night, the xolo server automatically cleans up old versions like so:
   - The exact number of days can be configured on the server, but defaults to 180
 
 
-As you can see above, for each Title and Version, there are many  objects kept in jamf - policies, packages, scripts, and more. As of June 2025, there are a total of 525 versions and 300 titles in d3, so that's a good indicator of how many objects Jamf will have to maintain for xolo.
-In order to avoid bogging down the Jamf server with excess cruft, please delete any versions, or entire titles, if the are not needed anymore.
-Please DO NOT use xolo as an archive of your code. There are far more appropriate ways to store old versions in case you need to roll back, or re-install.
+As you can see from [What Xolo Does](What-Xolo-Does), for each Title and Version, there are many objects kept in Jamf Pro:  policies, packages, scripts, and more. 
 
-## Improved handling of third party Titles (Coming in v2)
-Xolo will eventually (in v2) be able to automate the acquisition and piloting of titles that come from other sources than Pixar and may be hosted on other Patch Sources such as the built-in Jamf Pro patch source maintained by Jamf.com
-Titles developed/created at Pixar should be fully maintained by Xolo and hosted in our Title Editor Patch Source.
-AutoPilot
-This will be based on aurica's existing d3-based AutoPilot code. It uses 'AutoPkg' (https://github.com/autopkg/autopkg) to fetch updates and, if needed, build .pkg installers for them.
-There are two scenarios for Xolo using AutoPilot
-A third-party title (e.g. Final Draft) is hosted totally by xolo
-It is added to our Title Editor instance as the Patch Source for Jamf Pro, just like with Pixar-developed titles
-A regular process on the xolo server uses AutoPkg to look for new versions
-When a new version is found, the xolo server uses AutoPkg to get the installer.pkg
-The xolo server then does the equivalent of xadm add-version
-A third-party title (e.g. Firefox) is subscribed-to via some other Patch Source, such as the Jamf built-in Patch Source
-When a new version is available, Jamf Pro sends a webhook event to the xolo server
-The xolo server uses AutoPkg to get the installer.pkg
-The xolo server does the equivalent of xadm add-version
-with modifications because we don't host the Patch Source and have minimal control over the title definition.
-Appropriate notifications are sent to let someone know the new version is available for piloting
+In order to avoid bogging down the Jamf server with excess cruft, please delete any versions, or entire titles, if the are not needed anymore.
+
+[ [ToC](#toc) ]
+
+## Improved Handling of Third Party Titles (Coming in v2)
+
+While Xolo's primary aim is to help in-house software developers automate their workflows, it can also be used for any third-party titles - you just need to acquire or create an installer.pkg, and add the title and version to Xolo.
+
+Eventually, our plan is to make such third-party titles even easier to use with Xolo.  
+
+While we don't yet know exactly how this will look, our ideas include: 
+
+- Integrating a tool like [AutoPkg](https://github.com/autopkg/autopkg) to automate the acquisition of .pkgs and creation of new versions in Xolo
+- Making the xolo server respond to `PatchSoftwareTitleUpdated` webhook events from other Patch Sources defined in Jamf Pro, either Jamf's built-in one, or any other.
+- Or a combination of the two
+- Possible integration with Jamf's 'App Installers'.  Since we don't currently use a cloud-instance of Jamf Pro, we have no way to properly dig into this. Perhaps some day.
+
+[ [ToC](#toc) ]
