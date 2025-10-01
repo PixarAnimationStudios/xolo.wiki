@@ -30,14 +30,12 @@ In no particular order...
 The Xolo server can be configured to automatically sign .pkg files uploaded to it, unless it is already signed with a valid signature (by you or the publisher). Doing so will use the same keychain and identiry that it uses to sign the `xolo-client-data.pkg`.
 
 NOTE: While it may seem insecure to allow the server to sign pkgs, consider:
-- Users of xadm are authenticated and authorized to use the server (see 'admin_jamf_group')
+- Users of xadm are authenticated and authorized to use the server (see 'admin_jamf_group' server config)
 - You don't need to distribute your signing certificates to a wide group of individual developers.
 - While you need to trust your xadm users not to upload a malicious pkg, this would be true
   even if you deployed the certs to them, so keeping the certs on the server is more secure.
   
-If this feature olks using xadm do not need to sign their .pkgs. However...
-
-
+If this feature is enabled folks using xadm do not need to sign their .pkgs. However...
 
 ### Don't forget to Sign Your Apps!
 
@@ -66,7 +64,11 @@ Release groups can be assigned per title.
 
 When a version is released the scope-target of the initial auto-install policy is changed to the release group(s). Macs in these groups that do not already have the title installed should get it at the next checkin.
 
-For those with the title already installed, the scope targets of the patch policy is also set to all computers, meaning all computers with an older version installed will get the update. Macs running newer, pilot versions should be unaffected.
+The release groups only affect the _automatic_ initial installation of a title. All computers that are not excluded can have any version of any title manually installed, either via Self Service (if enabled for the title) or `xadm deploy` or `sudo xolo install`
+
+Since this is available on all computers that are not excluded, if you need to limit where it can be installed, be sure to exclude them.
+
+For those with the title already installed the release group doesn't matter. The scope targets of the patch policy is also set to all computers, meaning all computers with an older version installed will get the update. Macs running newer, pilot versions should be unaffected. This happens regardless of the release groups.
 
 ### Excluded Groups
 
@@ -78,7 +80,7 @@ It will not be available for manual or self service installation.
 
 In addition to the excluded groups defined per title, the Xolo server can be configured with a single group that is always excluded from everything in Xolo. 
 
-Computers that are 'frozen' for a title are also excluded from all policies related to the title.
+Computers that are 'frozen' for a title are also excluded from all policies related to the title (see below).
 
 [ [ToC](#toc) ]
 
@@ -100,7 +102,7 @@ NOTE: Items in Self Service are available to all except the excluded groups, and
 
 ## Self Service
 
-Titles can be made to appear in Self Service using xadm, in a specific Category and with an icon (transparent PNG strongly preferred).
+Titles can be made to appear in Self Service using xadm, in a specific Category and with an icon.
 
 When a title is configured to be in Self Service, only the currently-released version is availble. If no versions are released yet, it won't appear in Self Service.
 
@@ -110,7 +112,7 @@ It will be visible to all computers that are not excluded, so if you need to lim
 
 ## Freezing and Thawing
 
-To 'freeze' a computer or computer group for a title, you use `xadm` and provide the names of the computers or groups. 
+To 'freeze' a computer or computer group for a title, you use `xadm freeze [title]` and provide the names of the computers or groups. 
 
 Once frozen, whatever version they have currently installed will remain - all updates of the title will be ignored until they are 'thawed' for that title. This means if you freeze a computer that doesn't have the title installed yet, it will never get installed.
 
@@ -120,7 +122,7 @@ This is useful when one or more teams using your software need to be locked in t
 
 ## MDM deployment
 
-If the .pkg uploaded for a version is a 'distribution package' (a.k.a. 'product archive'), then xadm (on your own machine) can be used to install it on any managed anywhere on the internet. See xadm help deploy
+If the .pkg uploaded for a version is a 'distribution package' (a.k.a. 'product archive'), then xadm (on your own machine) can be used to install it on any managed anywhere on the internet. See `xadm help deploy`. This uses Jamf Pro's ability to send the `InstallEnterpriseApplication` MDM command, to install the package.
 
 Using xadm deploy is all about doing manual initial installs on machines that would not normally have a thing automatically installed. It means that instead of ssh'ing to the target computer and typing `sudo xolo install [title] [version]` you stay at your own machine and type  `xadm deploy [title] [version] [computer ...]`  
 
@@ -138,7 +140,7 @@ The Xolo server maintains a change log of all changes to a title and its version
 
 ## JSON output
 
-When using xadm to display info, reports, or lists of any kind, use the --json  global option to get formatted JSON output, rather than text for human eyes. 
+When using xadm to display info, reports, or lists of any kind, use the `--json`  global option to get formatted JSON output, rather than text for human eyes. 
 
 This can be useful when automating the use of xadm. 
 
@@ -158,7 +160,9 @@ Since you'll be replicating some of what xadm does, feel free to look at the xol
 
 ## Uninstallation
 
-Jamf Pro sorta-kinda no longers supports un-installing the pkgs it installs. Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. There are two ways to do this:
+Jamf Pro sorta-mostly no longers supports un-installing the pkgs it installs via a policy action, scripts are recommended.
+
+Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. There are two ways to do this:
 
 - A hand-written script that will run on the client machine.
 
@@ -168,7 +172,10 @@ Jamf Pro sorta-kinda no longers supports un-installing the pkgs it installs. Xol
 
   These are package-identifiers in the OS's package DB, as shown in the output of `pkgutil --pkgs`. 
   
-  Xolo will use the identifiers to create a zsh script that uses `pkgutil` to identify and delete every file installed by the identified packages.
+  Xolo will use the identifiers to create a zsh script that uses `pkgutil` to identify and delete every file installed by the identified packages. Folders that have any contents after deleting the installed files, are not deleted, which might leave odd droppings. 
+
+  > **WARNING** <br/>
+  > This is only recommended for very simple packages. Please test very carefully before using these scripts widely. Look at the script that is generated in Jamf Pro to see what it does.
 
 In either case. the end result of the uninstall script should be that the title's app-name and app-bundle-id are no longer on the machine, or if the title uses a version-script, it returns no installed version.
 
