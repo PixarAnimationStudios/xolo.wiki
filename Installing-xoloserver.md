@@ -5,7 +5,10 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 <!-- TOC -->
 
 - [Create a Jamf Pro service account](#create-a-jamf-pro-service-account)
+  - [Oject Permissions](#oject-permissions)
+  - [Action Permissons](#action-permissons)
 - [Create a Title Editor service account](#create-a-title-editor-service-account)
+  - [Permissions and access](#permissions-and-access)
 - [Configure Jamf Pro to see your Title Editor instance as an External Patch Source](#configure-jamf-pro-to-see-your-title-editor-instance-as-an-external-patch-source)
 - [Find a Mac to host the server](#find-a-mac-to-host-the-server)
 - [Get your SSL certificate and key](#get-your-ssl-certificate-and-key)
@@ -19,16 +22,44 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 - [Run the server!](#run-the-server)
 
 <!-- /TOC -->
+
 ## Create a Jamf Pro service account
 
 - This is a Jamf Acct acct that will be used by the xoloserver to connect to the Jamf Pro APIs
   - A future version of Xolo will allow the use of API Clients and roles
-- The permissions and access needed will be posted here soon.
+
+### Oject Permissions
+
+C = Create, R = Read, U = Update, D = Delete
+
+| Objects | Permissions |
+|-------|-----------|
+| Categories | CR |
+| Computer Extension Attributes | CRUD |
+| Computers | R |
+| External Patch Sources | CRU |
+| File Attachments | CRUD |
+| Packages | CRUD |
+| Patch Management Software Titles | CRUD |
+| Patch Policies | CRUD |
+| Policies | CRUD |
+| Scripts | CRUD |
+| Smart Computer Groups | CRUD |
+| Static Computer Groups | CRUD |
+
+### Action Permissons
+
+- Send Computer Remote Command to Install Package
+  
 
 ## Create a Title Editor service account
 
 - This is a Title Editor acct that will be used by the xoloserver to connect to the Title Editor API
-- The permissions and access needed will be posted here soon.
+
+### Permissions and access
+
+- Account Type: API Only
+- Permissions: Read and Write Patch definitions
 
 ## Configure Jamf Pro to see your Title Editor instance as an External Patch Source
 
