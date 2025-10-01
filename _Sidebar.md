@@ -1,5 +1,6 @@
 * [Home](home)
 * [Welcome](Welcome)
+* [Features](Features)
 * [Setting up `xoloserver`](Installing-xoloserver)
 * [Installing `xadm`](Installing-xadm)
 * [Deploying `xolo`](Deploying-xolo)

@@ -16,9 +16,6 @@
   - [released](#released)
   - [deprecated](#deprecated)
   - [skipped](#skipped)
-- [excluded group](#excluded-group)
-- [pilot group](#pilot-group)
-- [release group](#release-group)
 - [standalone](#standalone)
 - [killapp](#killapp)
 
@@ -99,7 +96,8 @@ If a machine doesn't yet have the title installed, but is a member of the title'
 > NOTE:<br/>
 > Xolo's concept of 'released' is different from that between Jamf Pro and its Patch Sources (like the Title Editor).<br/>
 > <br/>
-> Whenever Jamf Pro becomes aware of a new version being available from a patch source, it may call that 'released', as in 'released from the publisher'
+> Whenever Jamf Pro becomes aware of a new version being available from a patch source, it may call that 'released', as in 'released from the publisher'.
+> <br/>
 > However when that happens to a Xolo version, it's status in Xolo us 'pilot', until someone runs `xadm release`
 
 ### deprecated
@@ -115,19 +113,6 @@ Deprecated versions will be automatically deleted after some period of time, by 
 A version that is older than the currently released one for its title, but was never released itself. 
 
 Skipped versions will be automatically deleted within 24 hours, but while they exist, you can roll back to them.
-
-## excluded group
-A Jamf computer group for which this title is not available for installation, defined per-title.
-
-## pilot group
-A Jamf computer group which will have a version installed automatically as soon as possible after the version is added to xolo before it is released for general deployment. Defined per-version.
-
-Different versions of the same title can have different pilot groups.
-
-## release group 
-A Jamf computer group which will have a version installed automatically as soon as possible after it is released. Defined per-title.
-
-> Note that every computer that has an older version installed will automatically get new versions when they are released. Release groups apply to initial-installation of a title on a computer.
 
 ## standalone 
 A boolean value, which is true if the installer .pkg for a version can be installed on its own, and does not require an earlier version already be installed.
