@@ -8,6 +8,7 @@
 * [General Usage Tips for `xadm`](xadm-General-Usage)
 * [Automation and CI/CD](Automation-CICD)
 * [What Xolo Does](What-Xolo-Does)
+* [Example Automation Code](Example-Automation-Code)
 * [Help Output](README-HELP-OUTPUT)
 * [API](README-API)
 * [Contact](Contact)
