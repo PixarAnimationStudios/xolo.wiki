@@ -122,9 +122,9 @@ The script can do whatever it needs to learn the currently installed version. It
 
 This script is run on every managed mac, every time it gathers inventory data to send to Jamf (called 'running a recon'). This can happen several times per day.
 
-Unfortunately, the Extension Attribute data that is part of the Patch Management system is not accessible to other parts of Jamf Pro. But Xolo needs to use that data to maintain a 'smart group' separate from the Patch Management system. This means that Xolo maintains two exact copies of the script in Jamf - the Patch Management Extension Attribute and the 'normal' Extension Attribute - and both of them get run at every recon. So if we have 50 titles that use version scripts, that's 100 scripts that get run on every Mac, at every recon.
+Unfortunately, the Extension Attribute data that is part of the Patch Management system is not accessible to other parts of Jamf Pro. But Xolo needs to use that data to maintain a 'smart group' separate from the Patch Management system. This means that Xolo maintains two exact copies of the script in Jamf - the Patch Management Extension Attribute and the 'normal' Extension Attribute - and both of them get run at every recon. So if there are 50 titles that use version scripts, that's 100 scripts that get run on every Mac, at every recon.
 
-As you can see, we'd like to limit the number of titles that use version scripts.
+As you can see, its wise to limit the number of titles that use version scripts.
 
 Also, as with the important note above, the xolo version string must match the value in the result tag.
 
