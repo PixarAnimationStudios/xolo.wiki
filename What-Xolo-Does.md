@@ -9,6 +9,11 @@ In Jamf Pro, it maintains:
 - 4-9 objects for each title
 - 4-6 objects for each version of a title
 
+Note that while Xolo maintains titles and versions in the Title Editor, and packages, patches, and policies in Jamf Pro , it doesn't manage everything that might exist in them. Xolo only knows about a title or a version if it's been created using `xadm`. 
+
+In the Title Editor, the Xolo 'title' is the 'id' of the SoftwareTitle, and its Display Name is shown in the web-UI.
+
+Everything that Xolo maintains in Jamf Pro has a meaningful name that starts with 'xolo-'
 
 ---
 
