@@ -6,6 +6,11 @@ This code shows how you can automate building a distribution package and adding 
 
 
 ```shell
+# Copyright 2025 Pixar
+#
+#    Licensed under the terms set forth in the LICENSE.txt file available at
+#    at the root of the Xolo project.
+
 XOLO_TITLE='xolodemo'
  
 # Update this as needed each time you build the pkg
