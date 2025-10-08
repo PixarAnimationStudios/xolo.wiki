@@ -23,6 +23,8 @@ When a human uses `xadm`, that person needs to have an account on the Jamf Pro s
 
 When xadm is used in an automated setting, it's wise to create a special 'service account' in Jamf specifically for this purpose. 
 
+> NOTE: Support for API Clients and Roles coming in v2
+
 These accounts are only used for authentication, and need no actual permissions or access to Jamf Pro. The xoloserver has it's own credentials for accessings and managing objects in Jamf Pro.
 
 Before using `xadm` for automations, you must run `xadm config` on the automation host, providing the name and password for the Jamf service acct created for this purpose.
