@@ -64,7 +64,7 @@ EODESC
 #
 /usr/local/bin/xadm add-title $XOLO_TITLE \
   --display-name "$APP_BNDL_NAME" \
-  --description "$DESCRIPTION" \  
+  --description "$DESCRIPTION" \
   --publisher 'My Company' \
   --app-name "$APP_NAME" \
   --app-bundle-id "$APP_BNDL_ID" \

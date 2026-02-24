@@ -31,7 +31,7 @@
 
 Xolo is a software deployment and patch management system for macOS that enhances those features of Jamf Pro. It is a command-line wrapper around the manual web-app processes required to deploy, pilot, release, install, update, and report on software titles on Macs managed by Jamf Pro. 
 
-Xolo was created by Pixar Animation Studios primarily to allow in-house software developers to automatically deploy and manage their own products without needing awareness of, or direct access to, Jamf Pro or the Jamf Pro administrators. We also use it to deploy of 3rd party software. 
+Xolo was created by Pixar Animation Studios primarily to allow in-house software developers to automatically deploy and manage their own products without needing awareness of, or direct access to, Jamf Pro or the Jamf Pro administrators. We also use it to deploy 3rd party software. 
 
 Xolo adds these capabilities and more to Jamf Pro's :
 
@@ -80,7 +80,7 @@ In version 2, we plan to implement this feature using:
 ## History
 
 ### depot and d2
-Nearly 40 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
+Over 30 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
 
 ### PuppyTime!
 d2 was useful as far it went, but Macs aren't Linux, and d2 couldn't handle the installation of .pkg's, especially those requiring a reboot. To deal with those, Pixar's Mac team created PuppyTime! - a system that could install .pkgs from a server, and if they needed a reboot, would queue them to be installed at the next logout. 
@@ -97,12 +97,12 @@ The second version of d3, which utilized the newly-released Casper REST API, was
 ### open-source
 Work then began on the third version of d3 with a goal of enhancing its features and refactoring the code-base for eventual open-source release. The first step towards that goal was the 2014 release of [ruby-jss](https://github.com/PixarAnimationStudios/ruby-jss), a Ruby module which provides quick-and-easy access to the Jamf Pro REST APIs.
 
-ruby-jss was created specifically as the API connection for d3, but has become useful in it's own right for all of our access to the API and is widely used by other Jamf Pro customers. 
+ruby-jss was created specifically as the API connection for d3, but has become useful in it's own right for all of our access to the APIs and is widely used by other Jamf Pro customers. 
 
 d3 itself took another 18 months before the first upload to Github. 
 
 ### Jamf's Patch Management
-In 2016, Jamf released its built-in Patch Management system for Jamf Pro. Jamf Patch soob became accessible via the API(s) and we started our first investigation into d3 version 4, to be built around Jamf Patch. 
+In 2016, Jamf released its built-in Patch Management system for Jamf Pro. Jamf Patch soon became accessible via the API(s) and we started our first investigation into d3 version 4, to be built around Jamf Patch. 
 
 The underlying paradigms used by d3 and Jamf Patch are significantly different, so it quickly became obvious that this would be a complete re-write. Work sputtered on here and there, but d3 wasn't 'broken' so there was no rush to fix it.
 
@@ -110,7 +110,7 @@ The underlying paradigms used by d3 and Jamf Patch are significantly different, 
 Then in 2020 the world had this little 3+ year-long hiccup called Covid-19. Due to the need for complete WorkFromHome, we forked a local-only d3, and did some fast and drastic things to it to make it work in our new dispersed work-world. The version 4 rewrite was ignored.
 
 ### Age creeps in
-By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured, and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewrite, and to spur us along, we gave it a new name: Xolo.
+By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewrite, and to spur us along, we gave it a new name: Xolo.
 
 [(top)](#welcome)
 

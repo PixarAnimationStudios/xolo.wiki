@@ -5,6 +5,8 @@ In no particular order...
 <a id="toc"></a>
 <!-- TOC -->
 
+- [Automation](#automation)
+- [Simplification and Consistency](#simplification-and-consistency)
 - [Package Signing](#package-signing)
   - [Don't forget to Sign Your Apps!](#dont-forget-to-sign-your-apps)
 - [Pilot, Release, and Excluded Groups](#pilot-release-and-excluded-groups)
@@ -25,9 +27,17 @@ In no particular order...
 
 <!-- /TOC -->
 
+## Automation 
+
+Xolo exists primarily so that in-house software developers can deploy updates automatically from their build-systems either locally on their Macs, or from centralized CI/CD build systems.
+
+## Simplification and Consistency
+
+Xolo allows for simplified manual command-line management of patch titles and versions without needing direct access to Jamf Pro or the Title Editor, all while ensuring consistency in naming and deployment structure. 
+
 ## Package Signing
 
-The Xolo server can be configured to automatically sign .pkg files uploaded to it, unless it is already signed with a valid signature (by you or the publisher). Doing so will use the same keychain and identiry that it uses to sign the `xolo-client-data.pkg`.
+The Xolo server can be configured to automatically sign .pkg files uploaded to it, unless they are already signed with a valid signature (by you or the publisher). Doing so will use the same keychain and identity that it uses to sign the `xolo-client-data.pkg`.
 
 NOTE: While it may seem insecure to allow the server to sign pkgs, consider:
 - Users of xadm are authenticated and authorized to use the server (see 'admin_jamf_group' server config)
@@ -106,7 +116,7 @@ Titles can be made to appear in Self Service using xadm, in a specific Category 
 
 When a title is configured to be in Self Service, only the currently-released version is availble. If no versions are released yet, it won't appear in Self Service.
 
-It will be visible to all computers that are not excluded, so if you need to limit who can see it, be sure to exclude all who should not see it.
+It will be visible to all computers that are not excluded, so if you need to limit who can see it, be sure to exclude all who should not see it. This may mean defining a smart group with backward-ish logic: it must include all Macs that should NOT be able to install the title.
 
 [ [ToC](#toc) ]
 
@@ -122,7 +132,7 @@ This is useful when one or more teams using your software need to be locked in t
 
 ## MDM deployment
 
-If the .pkg uploaded for a version is a 'distribution package' (a.k.a. 'product archive'), then xadm (on your own machine) can be used to install it on any managed anywhere on the internet. See `xadm help deploy`. This uses Jamf Pro's ability to send the `InstallEnterpriseApplication` MDM command, to install the package.
+If the .pkg uploaded for a version is a 'distribution package' (a.k.a. 'product archive'), then xadm (on your own machine) can be used to install it on any managed Mac anywhere on the internet. See `xadm help deploy`. This uses Jamf Pro's ability to send the `InstallEnterpriseApplication` MDM command, to install the package.
 
 Using xadm deploy is all about doing manual initial installs on machines that would not normally have a thing automatically installed. It means that instead of ssh'ing to the target computer and typing `sudo xolo install [title] [version]` you stay at your own machine and type  `xadm deploy [title] [version] [computer ...]`  
 
@@ -140,7 +150,7 @@ The Xolo server maintains a change log of all changes to a title and its version
 
 ## JSON output
 
-When using xadm to display info, reports, or lists of any kind, use the `--json`  global option to get formatted JSON output, rather than text for human eyes. 
+When using xadm to display info, reports, or lists of any kind, use the `--json` global option to get formatted JSON output, rather than text for human eyes. 
 
 This can be useful when automating the use of xadm. 
 

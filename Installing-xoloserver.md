@@ -18,6 +18,7 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 - [Install the xolo-server gem](#install-the-xolo-server-gem)
 - [Configure the xoloserver](#configure-the-xoloserver)
   - [Sensitive values in xoloserver config](#sensitive-values-in-xoloserver-config)
+  - [Backups](#backups)
 - [Install a LaunchDaemon plist to run the server automatically.](#install-a-launchdaemon-plist-to-run-the-server-automatically)
 - [Run the server!](#run-the-server)
 
@@ -35,6 +36,7 @@ C = Create, R = Read, U = Update, D = Delete
 | Objects | Permissions |
 |-------|-----------|
 | Categories | CR |
+| Cloud Distribution Point | R |
 | Computer Extension Attributes | CRUD |
 | Computers | R |
 | External Patch Sources | CRU |
@@ -50,6 +52,7 @@ C = Create, R = Read, U = Update, D = Delete
 ### Action Permissons
 
 - Send Computer Remote Command to Install Package
+- View MDM command information in Jamf Pro API
   
 
 ## Create a Title Editor service account
@@ -146,6 +149,10 @@ Some items in the server config are sensitive, such as passwords and keys. Those
 Sensitive items are never shown in the output of `xadm server-status` (only available to server admins) - they are replaced with `<private>`.
 
 For configuration debugging, they can be seen on the xolo server machine by running `xoloserver config --expand`  which must be done as root (all use of xoloserver must be done as root)
+
+### Backups
+
+Make sure `/Library/Application Support/xoloserver` is backed up regularly, so that you can restore configuration, as well as title and version data in case of catastrophe. Use Time Machine or whatever backup solution you have available in your environment.
 
 
 ## Install a LaunchDaemon plist to run the server automatically.
