@@ -220,7 +220,11 @@ Once you have a new, functional .pkg, you don't need to delete the version from 
 
     xadm edit-version [title] [version] --pkg-to-upload /path/to/new/.pkg
 
-This will upload the new .pkg file, replacing the existing one. Any normal delay for the new pkg to propagate to all distribution points still applies.
+This will upload the new .pkg file, replacing the existing one. 
+
+All xolo .pkg files will be renamed on their way to the final distribution servers. The initial upload for a version will be `xolo-<title>-<version>.pkg` , the first re-upload will be `xolo-<title>-<version>_2_.pkg` , any later re-uploads will increment the integer before the .pkg.
+
+Any normal delay for the new pkg to propagate to all distribution points still applies.
 
 After uploading to the primary dist. point, xoloserver will wait some time for the pkg to propagate to all dist. points (currently 15 min). 
 

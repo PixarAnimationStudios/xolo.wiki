@@ -41,6 +41,11 @@ A specific version of a title. Titles can have many versions. The words 'version
 
 Not exactly the same as a d3 'edition' as Jamf (and therefore Xolo) doesn't use 'revisions'. Since 'revisions' no longer exist, if you need to make changes to a .pkg for a version you can use `xadm edit-version --pkg-to-upload` to upload the changed package to an existing version. Xolo will automatically re-deploy it to all Macs with that version currently installed.
 
+Versions have a status, one of: pilot, released, skipped, deprecated. See below for definitions.
+
+When a title contains more than one version, the newest is always listed first, regardless of its status. Those newer than the release are pilot, older are deprecated or skipped.
+
+
 ## Patch Source 
 A service external to Jamf Pro which provides it with info about available titles and versions. All Jamf Pro instance can see the built-in Patch Source provided by jamf.com
 
