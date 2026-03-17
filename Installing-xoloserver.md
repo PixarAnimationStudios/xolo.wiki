@@ -41,6 +41,8 @@ C = Create, R = Read, U = Update, D = Delete
 | Computers | R |
 | External Patch Sources | CRU |
 | File Attachments | CRUD |
+| Jamf Accounts | R | 
+| LDAP Servers | R |
 | Packages | CRUD |
 | Patch Management Software Titles | CRUD |
 | Patch Policies | CRUD |
