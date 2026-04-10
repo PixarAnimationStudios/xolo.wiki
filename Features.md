@@ -319,7 +319,7 @@ Create a Webhook in Jamf Pro that will send notifications to the xolo server whe
 
 <br/>
 
-[[/images/XoloSubscribedTitlesWebhook.png|Webhook Definition Page]
+[[/images/XoloSubscribedTitlesWebhook.png|Webhook Definition Page]]
 
 ### Creating a Subscribed Title
 
