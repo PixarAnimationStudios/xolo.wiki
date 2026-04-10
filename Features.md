@@ -313,6 +313,8 @@ Create a Webhook in Jamf Pro that will send notifications to the xolo server whe
 
   - The default timeouts should be fine, but feel free to adjust them if there's a lag between your Jamf Pro and Xolo servers.
 
+  - Set the Content Type to JSON
+
   - Set the Webhook Event to `PatchSoftwareTitleUpdated`
 
     Its OK if you have other webhooks configured with that event, Jamf Pro will honor all of them, and the Xolo server will ignore events for titles it doen't know about.
