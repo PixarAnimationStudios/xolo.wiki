@@ -1,4 +1,4 @@
-# Features of Xolo
+![alt](url)# Features of Xolo
 
 In no particular order...
 
@@ -319,7 +319,7 @@ Create a Webhook in Jamf Pro that will send notifications to the xolo server whe
 
 <br/>
 
-![Webhook Definition Page](images/XoloSubscribedTitlesWebhook.png)
+![Webhook Definition Page](/images/XoloSubscribedTitlesWebhook.png)
 
 ### Creating a Subscribed Title
 
