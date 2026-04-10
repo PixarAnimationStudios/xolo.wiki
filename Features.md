@@ -23,7 +23,22 @@ In no particular order...
 - [Uninstallation](#uninstallation)
 - [Expiration](#expiration)
 - [Automated Cleanup](#automated-cleanup)
-- [Improved Handling of Third Party Titles Coming in v2](#improved-handling-of-third-party-titles-coming-in-v2)
+- [Subscribed Titles - Xolo v2](#subscribed-titles---xolo-v2)
+  - [Patch Sources](#patch-sources)
+  - [Xolo's 'managed' vs 'subscribed' titles](#xolos-managed-vs-subscribed-titles)
+  - [Enabling Subscribed Titles](#enabling-subscribed-titles)
+    - [Create a token](#create-a-token)
+    - [Optionally set an alert tool for subscribed titles](#optionally-set-an-alert-tool-for-subscribed-titles)
+    - [Create a Jamf Pro Webhook](#create-a-jamf-pro-webhook)
+  - [Creating a Subscribed Title](#creating-a-subscribed-title)
+    - [Get the Patch Source and Title ID for the desired title](#get-the-patch-source-and-title-id-for-the-desired-title)
+    - [Add the title to Xolo](#add-the-title-to-xolo)
+- [AutoPkg integration - Xolo v2](#autopkg-integration---xolo-v2)
+  - [Configuring Xolo to use AutoPkg](#configuring-xolo-to-use-autopkg)
+    - [Install AutoPkg on the Xolo Server host](#install-autopkg-on-the-xolo-server-host)
+    - [Configure xoloserver to use AutoPkg](#configure-xoloserver-to-use-autopkg)
+    - [Configure a Title to use AutoPkg](#configure-a-title-to-use-autopkg)
+- [Subscribed and AutoPkg Together or Not](#subscribed-and-autopkg-together-or-not)
 
 <!-- /TOC -->
 
@@ -33,7 +48,7 @@ Xolo exists primarily so that in-house software developers can deploy updates au
 
 ## Simplification and Consistency
 
-Xolo allows for simplified manual command-line management of patch titles and versions without needing direct access to Jamf Pro or the Title Editor, all while ensuring consistency in naming and deployment structure. 
+Xolo allows for simplified manual command-line management of patch titles and versions, and related policies, groups, packages, scripts, etc., without needing direct access to Jamf Pro or the Title Editor, all while ensuring consistency in naming and deployment structure. 
 
 ## Package Signing
 
@@ -228,17 +243,180 @@ In order to avoid bogging down the Jamf server with excess cruft, please delete 
 
 [ [ToC](#toc) ]
 
-## Improved Handling of Third Party Titles (Coming in v2)
+## Subscribed Titles - Xolo v2
 
-While Xolo's primary aim is to help in-house software developers automate their workflows, it can also be used for any third-party titles - you just need to acquire or create an installer.pkg, and add the title and version to Xolo.
+### Patch Sources
 
-Eventually, our plan is to make such third-party titles even easier to use with Xolo.  
+Jamf's patch management system is based on "Patch Sources" - external servers that provide information about titles and their versions. Jamf Pro can be connected to any number of patch sources. Once connected, Jamf Pro can 'activate' or 'subscribe to' any of the titles offered by a patch source. Once subscribed, the title can be managed by Jamf Pro, and new versions can be deployed easily and somewhat automatically.
 
-While we don't yet know exactly how this will look, our ideas include: 
+Patch sources do not provide the .pkg installers, just information defining a title and its versions, and notifications when new versions are available.
 
-- Integrating a tool like [AutoPkg](https://github.com/autopkg/autopkg) to automate the acquisition of .pkgs and creation of new versions in Xolo
-- Making the xolo server respond to `PatchSoftwareTitleUpdated` webhook events from other Patch Sources defined in Jamf Pro, either Jamf's built-in one, or any other.
-- Or a combination of the two
-- Possible integration with Jamf's 'App Installers'.  Since we don't currently use a cloud-instance of Jamf Pro, we have no way to properly dig into this. Perhaps some day.
+Jamf.com provides a built-in patch source with Jamf Pro which provides several hundred common third-party titles. Jamf.com updates those titles when new versions are available.
+
+They also provide access to the "Title Editor" - a cloud-based 'custom' patch source where Jamf customers can define their own titles and versions.
+
+Xolo is written on top of this Patch Management system and it uses the Title Editor as the patch source to maintain xolo-managed titles.
+
+### Xolo's 'managed' vs 'subscribed' titles
+
+Most titles in Xolo are 'managed' - All the definitions of the title and its versions are controlled by Xolo via someone using xadm. While Xolo uses the Title Editor patch source behind the scenes, it controls everything about the title and its versions.
+
+Xolo v2 is able to 'subscribe' to titles managed by any patch source. For example, the title '1password 8' is available in the Jamf built-in patch source. Xolo will be able to subscribe to that title, in which case the basic definition of the title and its versions will come from that source, not under Xolo's control.
+
+When new versions of a subscribed title appear, Jamf Pro will notify the Xolo server, which will automatically create the new version in xolo. By default, the xolo server will notify the contact email that a new version is available and needs a .pkg to be uploaded.
+
+If the title is configured with AutoPkg integration (see below), then when the xoloserver receives notification from Jamf of a new version, a .pkg will be automatically created and uploaded, and if any pilot-groups are defined for the title, they will get the new version for piloting ASAP, automatically.
+
+Titles developed at Pixar will always be 'managed', but those published by third parties may be managed, or subscribed if they are available via a Patch Source.
+
+__IMPORTANT__ : If a subscribed title has an Extension Attribute (aka `version-script`) _Someone MUST accept it in the Jamf Pro web app_  The server's `--jamf-auto-accept-xolo-eas` setting only applies to managed titles. 
+
+### Enabling Subscribed Titles
+
+#### Create a token
+
+Create a token to be used by the Jamf Pro server for webhook authentication. Any sufficiently long, unique, and random value will work, for example the output of `uuidgen`. This value is basically a password and should be treated as such.
+
+  - On the Xolo server machine, set the `subscription_webhook_token`configuration setting to use that value. 
+
+    `xoloserver config --set --subscription-webhook-token 'something goes here'`
+
+    Note that you don't need to put the value directly into the configuration, you can use external tools to retrieve it from a secrets-management system, or read it from a separate file. See [Sensitive Values in xoloserver config](installing-xoloserver.md#sensitive-values-in-xoloserver-config)
+
+#### Optionally set an alert tool for subscribed titles
+
+If you would like alerts about subscribed titles to use a different tool than normal Xolo alerts (or different options to the same tool), set the `subscription_updated_alert_tool` on the server.
+
+#### Create a Jamf Pro Webhook
+
+Create a Webhook in Jamf Pro that will send notifications to the xolo server when new versions are available to known titles
+
+  - Navigate to Setting -> Global -> Webhooks
+
+  - Click `+ New` in the upper right
+
+  - Set an appropriate Display Name for the webhook, e.g. `Xolo Subscription Updates`
+
+  - Make sure its enabled
+
+  - The webhook URL will be the hostname of your xolo server followed by `subscribed-title-updates`. For example: 
+    
+    `https://my-xoloserver.mybiz.com/subscribed-title-updates`  
+
+  - Set the authentication type to `Header Authentication`
+
+  - The Header metadata JSON will look like this:
+    
+    `{ "Authorization": "Bearer token-goes-here" }`
+
+    replacing `token-goes-here` with the token you created above.
+
+  - The default timeouts should be fine, but feel free to adjust them if there's a lag between your Jamf Pro and Xolo servers.
+
+  - Set the Webhook Event to `PatchSoftwareTitleUpdated`
+
+    Its OK if you have other webhooks configured with that event, Jamf Pro will honor all of them, and the Xolo server will ignore events for titles it doen't know about.
+
+<br/>
+
+![Webhook Definition Page](images/XoloSubscribedTitlesWebhook.png)
+
+### Creating a Subscribed Title
+
+#### Get the Patch Source and Title ID for the desired title
+To create a subscribed title, you need to know the name of the Patch Source providing it to Jamf Pro, as well as the "Title ID" for the title on that source.  
+
+To see a list of titles available for subscription, use ` xadm list-available` which will show the Display Name, Publisher, Patch Source name, and Title ID for all available titles.
+
+NOTE: Titles that are already subscribed in Xolo, or are activated in Jamf Patch outside of Xolo, will not be listed.
+
+#### Add the title to Xolo
+
+Use `xadm add-title` like normal, but: 
+
+- Provide `--subscribed`, `--patch-source <name>`, and `--title-id <id>`
+- Do not provide `--display-name`, `--publisher`, `--app-name`, `--app-bundle-id`, or `--version-script`
+  - These values come from tjhe patch source
+- Provide a `--description` and all other values as normal.
+
+__NOTE__: Subscribed titles cannot be changed into managed titles, and vice versa.
+
+[ [ToC](#toc) ]
+
+## AutoPkg integration - Xolo v2
+
+[AutoPkg](https://github.com/autopkg/autopkg) is a tool for automatically fetching and/or building .pkg installers for various titles, and can be used with any deployment system. It uses publicly available 'recipes' to download the latest version of some piece of software and if needed, build a .pkg installer. There are many repositories of recipes available online, covering thousands of titles.
+
+Version 2 of Xolo is able to use AutoPkg to automatically acquire a .pkg whever a new version is created, for either a managed or a subscribed title.  
+
+This basically means that, for such a title, no one should ever have to use the `--pkg-to-upload`  option when adding versions to managed titles, or when a subscribed title sees a new version.
+
+Xolo's use of Autopkg is minimal. It expects AutoPkg to be installed and configured on the Xolo server machine totally separately from Xolo itself. To make a title use AutoPkg, you configure the server with the path to the `autopkg` executable, and the username of the local user that will execute it (autopkg cannot be run as root).  Then you set the title to know the name of the autopkg recipe it will use, and the directory where it will find the new .pkg after the recipe is run.
+
+__IMPORTANT__: AutoPkg recipes are always run with `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=yes`, and will fail if you have not 'trusted' them by making an override. See the [AutoPkg docs](https://github.com/autopkg/autopkg/wiki/Overview-of-Using-AutoPkg) for details.
+
+After the recipe is run, xoloserver looks in the given directory, and uses the most recent .pkg file it finds there. 
+
+Xoloserver then uses that .pkg exactly as it would a .pkg uploaded via `xadm`, uploading it to the distribution point(s). 
+
+### Configuring Xolo to use AutoPkg 
+
+#### Install AutoPkg on the Xolo Server host 
+
+You can install AutoPkg as normal, using the instructions in the [AutoPkg Wiki](https://github.com/autopkg/autopkg/wiki/Getting-Started)
+
+- If needed, create a local user account to install and run autopkg
+
+- Create an override for any recipes you plan to use with Xolo. You don't need to modify the override, but it must exist.
+
+- Run a few recipes manually to make sure things are working
+  - Be sure to grant any TCC access required, so that everything works when the xoloserver runs recipes
+
+#### Configure xoloserver to use AutoPkg
+
+ - On the Xolo server machine
+   - set the `autopkg_executable`configuration setting: 
+
+      `xoloserver config --set --autopkg-executable '/path/to/autopkg'`
+
+   - set the `autopkg_user`configuration setting: 
+
+      `xoloserver config --set --autopkg-user 'username'`
+
+    - If any recipes will use that user's login keychain (e.g. to sign things) set the `autopkg_user_keychain_pw`configuration setting: 
+
+      `xoloserver config --set --autopkg-user-keychain-pw 'something goes here'`
+
+      If this is set, xoloserver will unlock the keychain before running any recipes.
+
+      Note that you don't need to put the password directly into the configuration, you can use external tools to retrieve it from a secrets-management system, or read it from a separate file. See [Sensitive Values in xoloserver config](installing-xoloserver.md#sensitive-values-in-xoloserver-config)
+
+    - If you would like xoloserver to automatically sign any un-signed .pkg files created by autopkg, set the `sign_autopkg_pkgs` setting: 
+      
+      `xoloserver config --set --sign-autopkg-pkgs`
+
+      This is similar to, but separate from the general `--sign-pkgs` setting, which only applies to managed titles.
+
+      __WARNING__: Signing packages acquired automatically has inherent security risks - be sure you trust your autopkg recipes before enabling this!
+
+#### Configure a Title to use AutoPkg
+
+When adding or editing a title, set these values:
+
+- `--autopkg-recipe 'RecipeName.pkg` 
+  - Usually you'll want `.pkg` or `.download` recipes
+
+- `--autopkg-dir /path/to/dir/with/new/pkg/` 
+  - The absolute path to the directory that will contain the .pkg after the recipe has run.
+
+## Subscribed and AutoPkg Together or Not
+
+Subscribed titles and AutoPkg are separate-but-related features. They will often be used together, but don't have to be:
+
+| | Uploaded Pkgs | AutoPkg Pkgs |
+|---|---|---|
+| __Managed Titles__ | This is the 'normal' kind of xolo title. Versions are added with `xadm add-version` and either then, or later with `edit-version` , someone must use `--pkg-to-upload` to provide a .pkg for the version.  | Versions must still be added with `xadm add-version` but when that happens, the package for the version will be automatically acquired by the server using AutoPkg. If there are problems with the AutoPkg process, a pkg can be manually re-uploaded with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` |
+| __Subscribed Titles__ | When xoloserver learns that a new version is available, it will automatically do the equivalent of `xadm add-version` and will send notifications and emails telling someone to acquire an appropriate .pkg and upload it with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` | When xoloserver learns that a new version is available, it will automatically do the equivalent of xadm add-version and when that happens, the package for the version will be automatically acquired by the server using AutoPkg. Notifications will be sent saying that the new version is available for pilot. (Releasing of versions is never automated, nor should you ever automate it!) |
+
 
 [ [ToC](#toc) ]
