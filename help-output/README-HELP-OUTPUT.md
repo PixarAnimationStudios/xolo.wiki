@@ -33,6 +33,7 @@ Here is the 'help' output for `xadm` itself (including global options for all su
 - [xadm help report](4.1-xadm-help-report)
 - [xadm help list-groups](4.2-xadm-help-list-groups)
 - [xadm help list-categories](4.3-xadm-help-list-categories)
+- [xadm help list-available](4.7-xadm-help-list-available)
 - [xadm help deploy](4.4-xadm-help-deploy)
 - [xadm help repair](4.5-xadm-help-repair)
 - [xadm help save-client](4.6-xadm-help-save-client)
