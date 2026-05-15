@@ -16,7 +16,7 @@ The global options affect the overall behavior of xadm. The command options are 
 
 - [Walkthru](#walkthru)
 - [Descriptions](#descriptions)
-- [App Bundles abd Version Scripts](#app-bundles-abd-version-scripts)
+- [App Bundles and Version Scripts](#app-bundles-and-version-scripts)
   - [App Bundles - preferred](#app-bundles---preferred)
   - [Version Scripts - if needed](#version-scripts---if-needed)
   - [Best Practices if no App Bundle is installed normally.](#best-practices-if-no-app-bundle-is-installed-normally)
@@ -83,7 +83,7 @@ Xolo also requires contact email addresses for all titles - usually the team tha
 
 [Top](#general-usage-tips-for-xadm)
 
-## App Bundles abd Version Scripts
+## App Bundles and Version Scripts
 
 Jamf Pro's Patch Management System needs a way to learn not only IF a title is installed on a Mac, but which version is installed. It does this in one of two ways:
 
@@ -136,7 +136,7 @@ If a title doesn't normally install a real app bundle, here's how to get the rig
 
 #### Using a Dummy App to hold the version number
 
-Using a 'fake' app bundle is the preferred way to do this, since it doesn't add extra overhead to running a recon on all managed Macs.
+Using a 'fake' app bundle is the preferred way to do this, since it doesn't add extra overhead to running a recon on all managed Macs. You can think of such an app as a 'receipt' that can be easily inventoried by Jamf Pro.
 
 You can use Script Editor build a simple tiny Applescript .app that does nothing. It will have an Info.plist which you can edit with an appropriate `CFBundleIdentifier` and `CFBundleShortVersionString`
 
@@ -226,7 +226,7 @@ All xolo .pkg files will be renamed on their way to the final distribution serve
 
 Any normal delay for the new pkg to propagate to all distribution points still applies.
 
-After uploading to the primary dist. point, xoloserver will wait some time for the pkg to propagate to all dist. points (currently 15 min). 
+After uploading to the primary dist. point, xoloserver will wait some time for the pkg to propagate to the dist. points. If your primary dist. point is a Cloud Dist. Point, xoloserver will wait until the pkg appears there. If not, it will wait for 15 minutes.
 
 Then it will enable (if needed), and flush the logs for the 'xolo-[title]-[version]-auto-reinstall' policy, causing the new pkg to be installed wherever that version is already installed. This policy is needed because the version string didn't change, so the patch policy won't do anything to re-deploy the new pkg.
 

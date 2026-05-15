@@ -4,9 +4,12 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 
 <!-- TOC -->
 
-- [Create a Jamf Pro service account](#create-a-jamf-pro-service-account)
-  - [Oject Permissions](#oject-permissions)
-  - [Action Permissons](#action-permissons)
+- [Create a Jamf Pro service account or API Client](#create-a-jamf-pro-service-account-or-api-client)
+  - [Service Account](#service-account)
+  - [API Client](#api-client)
+  - [Permissions](#permissions)
+    - [Oject Permissions](#oject-permissions)
+    - [Action Permissons](#action-permissons)
 - [Create a Title Editor service account](#create-a-title-editor-service-account)
   - [Permissions and access](#permissions-and-access)
 - [Configure Jamf Pro to see your Title Editor instance as an External Patch Source](#configure-jamf-pro-to-see-your-title-editor-instance-as-an-external-patch-source)
@@ -24,12 +27,37 @@ These instructions are pretty barebones to start with. They'll be expanded as mo
 
 <!-- /TOC -->
 
-## Create a Jamf Pro service account
+## Create a Jamf Pro service account or API Client
 
-- This is a Jamf Acct acct that will be used by the xoloserver to connect to the Jamf Pro APIs
-  - A future version of Xolo will allow the use of API Clients and roles
+The xoloserver needs to connect to Jamf Pro's APIs. It can do this using a Service Account, or an API Client.
 
-### Oject Permissions
+### Service Account
+
+If using a Jamf Pro account as a service account for xoloserver access, use these values in the xoloserver configuration:
+
+- `--jamf-api-user`: The account name of the service account
+- `--jamf-api-pw`: The password for the service account
+  - See [Sensitive values in xoloserver config](#sensitive-values-in-xoloserver-config) below
+
+
+### API Client
+
+If using an APIClient for xoloserver access, use these values in the xoloserver configuration:
+
+- `--jamf-api-user`: The API Client ID
+- `--jamf-api-pw`: The API Client Secret
+  - See [Sensitive values in xoloserver config](#sensitive-values-in-xoloserver-config) below
+- `--jamf-use-api-client`: Set to true
+  - This tells the server that the values for api-user and api-pw are for an API Client, not a service account.
+
+### Permissions
+
+Regardless of using a service account or API Client, it must have the permissions shown here to access the Jamf Pro server.
+
+- For service accounts, these are defined in the Privileges tab of the account page in the Jamf Pro settings
+- For API Clients, these are defined in one or more API Roles, which are then assigned to the API Client
+
+#### Oject Permissions
 
 C = Create, R = Read, U = Update, D = Delete
 
@@ -51,7 +79,7 @@ C = Create, R = Read, U = Update, D = Delete
 | Smart Computer Groups | CRUD |
 | Static Computer Groups | CRUD |
 
-### Action Permissons
+#### Action Permissons
 
 - Send Computer Remote Command to Install Package
 - View MDM command information in Jamf Pro API
@@ -161,7 +189,7 @@ Make sure `/Library/Application Support/xoloserver` is backed up regularly, so t
 
 An example plist is available in the [data directory of the xolo-server gem](https://github.com/PixarAnimationStudios/xolo/blob/main/gems/server/data/com.pixar.xoloserver.plist)
 
-In that plist, you 'll a commented section recommending you set the Environment Variables `PATH` and `GEM_PATH` as appropriate, so that all executables and installed ruby gems will be loadable.
+In that plist, you 'll see a commented section recommending you set the Environment Variables `PATH` and `GEM_PATH` as appropriate, so that all executables and installed ruby gems will be loadable.
 
 
 ## Run the server!

@@ -44,11 +44,16 @@ In no particular order...
 
 ## Automation 
 
-Xolo exists primarily so that in-house software developers can deploy updates automatically from their build-systems either locally on their Macs, or from centralized CI/CD build systems.
+Xolo exists primarily so that:
+
+- In-house software developers can pilot and deploy updates automatically from their build-systems either locally on their Macs, or from centralized CI/CD build systems.
+- Admins can deploy 3rd party software without needing direct access to, or training for, Jamf Pro.
 
 ## Simplification and Consistency
 
-Xolo allows for simplified manual command-line management of patch titles and versions, and related policies, groups, packages, scripts, etc., without needing direct access to Jamf Pro or the Title Editor, all while ensuring consistency in naming and deployment structure. 
+Xolo allows for simplified command-line management of patch titles and versions, and related policies, groups, packages, scripts, etc., without needing direct access to Jamf Pro or the Title Editor, all while ensuring consistency in naming and deployment structure. 
+
+Xolo maintains potentially thousands of objects in Jamf Pro, which would be painful and error-prone to do manually with any degree of consistency. For details, see [What Xolo Does](What-Xolo-Does)
 
 ## Package Signing
 
@@ -73,6 +78,7 @@ If you are installing any apps or other executables that require signing, you pr
 ## Pilot, Release, and Excluded Groups
 
 ### Pilot Groups
+
 Versions can be configured with one or more 'pilot-groups', Jamf computer groups that will automatically have the version installed as soon as you've created it, before you release it. You can use different groups for different versions.
 
 By default, a new version will inherit the pilot groups from the previous verson.
@@ -127,7 +133,7 @@ NOTE: Items in Self Service are available to all except the excluded groups, and
 
 ## Self Service
 
-Titles can be made to appear in Self Service using xadm, in a specific Category and with an icon.
+Titles can be made to appear in Self Service using xadm, in a specific Category and with an icon. The title's description and display-name are also shown in Self Service.
 
 When a title is configured to be in Self Service, only the currently-released version is availble. If no versions are released yet, it won't appear in Self Service.
 
@@ -153,7 +159,9 @@ Using xadm deploy is all about doing manual initial installs on machines that wo
 
 The MDM command to install the package will be queued up by Jamf Pro, and will happen whever the target computer comes online, anywhere in the world. This is useful when the target machine is not on the local network and you have no way to ssh into it.
 
-Note: Any automatic installations will already happen anywhere on the internet, without the need for MDM deployment, be that initial installation via membership in pilot or release groups or updates on any machine with a title already installed
+Note: Any automatic installations will already happen anywhere on the internet, without the need for MDM deployment. This includes initial installation via membership in pilot or release groups or patch policy updates on any machine with a title already installed
+
+In Xolo v2 and up, the server can be configured to automatically wrap component pkgs into distribution pkgs if needed.
 
 [ [ToC](#toc) ]
 
