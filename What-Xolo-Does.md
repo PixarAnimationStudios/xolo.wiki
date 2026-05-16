@@ -16,7 +16,6 @@ In Jamf Pro, it maintains:
 
 This means that if you have 300 titles in Xolo, each with 3 versions (one deprecated, one released, one in pilot), Xolo will maintain a minimum of 4504 objects in Jamf, and up to 7204 objects
 
-
 Note that while Xolo maintains titles and versions in the Title Editor, and packages, patches, and policies in Jamf Pro , it doesn't manage everything that might exist in on those servers. Xolo only knows about a title or a version if it's been created by xolo. 
 
 In the Title Editor, the Xolo 'title' is the 'id' of the SoftwareTitle, and its Display Name is shown in the web-UI.

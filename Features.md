@@ -275,7 +275,7 @@ When new versions of a subscribed title appear, Jamf Pro will notify the Xolo se
 
 If the title is configured with AutoPkg integration (see below), then when the xoloserver receives notification from Jamf of a new version, a .pkg will be automatically created and uploaded, and if any pilot-groups are defined for the title, they will get the new version for piloting ASAP, automatically.
 
-Titles developed at Pixar will always be 'managed', but those published by third parties may be managed, or subscribed if they are available via a Patch Source.
+Titles developed at in-house will always be managed, but those published by third parties may be managed, or subscribed if they are available via a Patch Source.
 
 __IMPORTANT__ : If a subscribed title has an Extension Attribute (aka `version-script`) _Someone MUST accept it in the Jamf Pro web app_  The server's `--jamf-auto-accept-xolo-eas` setting only applies to managed titles. 
 

@@ -322,7 +322,7 @@ Schema:
   {
     "time": "2024-12-02 14:06:05 -0800",
     "admin": "chrisl",
-    "host": "kekoa.dynamic.pixar.com",
+    "host": "kekoa.pixar.com",
     "version": null,
     "msg": "Title Created",
     "attrib": null,
