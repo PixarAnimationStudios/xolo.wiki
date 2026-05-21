@@ -195,7 +195,9 @@ Since you'll be replicating some of what xadm does, feel free to look at the xol
 
 Jamf Pro sorta-mostly no longers supports un-installing the pkgs it installs via a policy action, scripts are recommended.
 
-Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. There are two ways to do this:
+Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. Once a title is configured for uninstallation, `xolo uninstall <title>` will uninstall it. 
+
+There are two ways to do this:
 
 - A hand-written script that will run on the client machine.
   - Add this script to a title using the `--uninstall-script /path/to/local/copy/of/script` with either `xadm add-title` or `xadm edit-title`
