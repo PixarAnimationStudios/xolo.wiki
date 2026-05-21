@@ -198,6 +198,8 @@ Jamf Pro sorta-mostly no longers supports un-installing the pkgs it installs via
 Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. There are two ways to do this:
 
 - A hand-written script that will run on the client machine.
+  - Add this script to a title using the `--uninstall-script /path/to/local/copy/of/script` with either `xadm add-title` or `xadm edit-title`
+  - It will be uploaded to the xoloserver, and then stored as a Jamf Pro script
 
   It's up to you to do whatever is needed to remove the title. This is useful when the title has it's own uninstaller that gets installed with the title.
 
@@ -205,7 +207,10 @@ Xolo can be made to do so using Jamf-based scripts and a custom policy-trigger. 
 
   These are package-identifiers in the OS's package DB, as shown in the output of `pkgutil --pkgs`. 
   
-  Xolo will use the identifiers to create a zsh script that uses `pkgutil` to identify and delete every file installed by the identified packages. Folders that have any contents after deleting the installed files, are not deleted, which might leave odd droppings. 
+  Xolo will use the identifiers to create a zsh script that uses `pkgutil` to identify and delete every file installed by the identified packages. Folders that have any contents after deleting the installed files, are not deleted, which might leave odd droppings.
+   
+  - Enable this for a title using `--uninstall-ids com.company.app` with either `xadm add-title` or `xadm edit-title`
+  - This will not work if the item was not installed using a .pkg, e.g. a user drag-installed an app from a mounted disk image, since there will be no entry for it in the package db.
 
   > **WARNING** <br/>
   > This is only recommended for very simple packages. Please test very carefully before using these scripts widely. Look at the script that is generated in Jamf Pro to see what it does.
