@@ -1,20 +1,23 @@
 # What Xolo actually does
 
-These are the objects one would have to create and maintain in the Title Editor and Jamf Pro GUI WebApps to manage Xolo titles and versions manually. Xolo merely provides command-line-based automation and standardized names and processes for these actions. This makes doing so feasible at the scale of hundreds of titles, many of which are updated daily by developer workflows.
+Here's what Xolo does for you in Jamf Pro and the Title Editor.
 
-In the Title Editor, Xolo just maintains the titles and versions as defined.
+These are the objects one would have to create and maintain in the Title Editor and Jamf Pro GUI WebApps to manage Xolo titles and versions manually. Xolo merely provides command-line-based automation and standardized names and processes for these actions. This makes doing so feasible at the scale of hundreds of titles, many of which are updated more than daily by developer workflows.
+
+In the Title Editor, Xolo just maintains the titles and versions as defined, one-for-one ... but only for managed titles. For subscribed titles, the same data comes from other patch-sources.
 
 In Jamf Pro, it maintains:
+
 - 4 objects for Xolo itself
   - 1 category, 1 package, 2 policies
 
-- 3-6 objects for each title
-  - 1 smart group, 1 static group, 1-3 policies, 0-1 script
+- 3-7 objects for each title
+  - 1-2 smart groups, 1 static group, 1-3 policies, 0-1 script
 
 - 4-6 objects for each version of a title
-  - 1 package, 0-1 smart-group 2-3 policies, 1 patch-policy
+  - 1 package, 0-1 smart-group, 2-3 policies, 1 patch-policy
 
-This means that if you have 300 titles in Xolo, each with 3 versions (one deprecated, one released, one in pilot), Xolo will maintain a minimum of 4504 objects in Jamf, and up to 7204 objects
+This means that if you have 300 titles in Xolo, each with 3 versions (one deprecated, one released, one in pilot), Xolo will maintain a minimum of 4504 objects in Jamf, and up to 7504 objects
 
 Note that while Xolo maintains titles and versions in the Title Editor, and packages, patches, and policies in Jamf Pro , it doesn't manage everything that might exist in on those servers. Xolo only knows about a title or a version if it's been created by xolo. 
 
@@ -27,13 +30,14 @@ Everything that Xolo maintains in Jamf Pro has a meaningful name that starts wit
 <!-- TOC -->
 
 - [In the Title Editor](#in-the-title-editor)
-  - [For each Title:](#for-each-title)
-  - [For each Version/Patch:](#for-each-versionpatch)
+  - [For each managed Title:](#for-each-managed-title)
+  - [For each Version/Patch of a Managed Title:](#for-each-versionpatch-of-a-managed-title)
 - [In Jamf Pro](#in-jamf-pro)
   - [For Xolo as a whole](#for-xolo-as-a-whole)
   - [For each Title](#for-each-title)
     - [If the title uses a "version script" Patch Extension Attribute to identify installed versions](#if-the-title-uses-a-version-script-patch-extension-attribute-to-identify-installed-versions)
     - [A smart group of Macs with any version installed](#a-smart-group-of-macs-with-any-version-installed)
+    - [If the title has 'target-groups'](#if-the-title-has-target-groups)
     - [A static group of Macs where the title is frozen](#a-static-group-of-macs-where-the-title-is-frozen)
     - [A normal policy for manual or Self-service re-install of the currently-released version, if there is one](#a-normal-policy-for-manual-or-self-service-re-install-of-the-currently-released-version-if-there-is-one)
     - [If the title is uninstallable](#if-the-title-is-uninstallable)
@@ -50,9 +54,11 @@ Everything that Xolo maintains in Jamf Pro has a meaningful name that starts wit
 
 ## In the Title Editor
 
-Titles and versions (called 'patches' in the Title Editor) are maintained as-is based on the options provided with `xadm`.
+Managed titles and versions (called 'patches' in the Title Editor) are maintained as-is based on the options provided with `xadm`.
 
-### For each Title:
+( For subscribed titles, this data comes from other patch sources, maintained from outside of Xolo.  Xolo just responds to Jamf Pro notifications that new versions are available.)
+
+### For each managed Title:
 
 - title/id
   - named 'xolo-[title]'
@@ -64,12 +70,13 @@ Titles and versions (called 'patches' in the Title Editor) are maintained as-is 
    - It is used to 'activate' the title in Jamf Pro immediately when created, before any 'real'versions are added.
    - This makes the functioning of Xolo much more stable, due to the disconnect between Jamf Pro and the Title Editor
 
-### For each Version/Patch:
+### For each Version/Patch of a Managed Title:
 
 - version, order, release date, minimum os, reboot, standalone
 - killapps - identifying apps that must be quit in order to install this version
 - component criteria - identifying macs with this version installed
 - capability criteria - identifying macs that can run/install this version
+
 
 ## In Jamf Pro
 
@@ -106,10 +113,16 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 - Used as a scope exclusion for initial install policies
 - Uses the "Patch Reporting Display-Name" criterion
 
+#### If the title has 'target-groups'
+
+- A smart-group named 'xolo-_title_-target-group-exclusions'
+  - This group contains computers NOT in the target groups, i.e. the computers not-allowed to see the title.
+  - This group is used as a scope-exclusion in all Jamf objects related to the title.
+
 #### A static group of Macs where the title is frozen
 
 - Named 'xolo-_title_-frozen'
-- Used as a scope exclusion for all normal & patch policies for all versions.
+- Used as a scope exclusion for all Jamf objects related to the title.
 
 #### A normal policy for manual or Self-service (re-)install of the currently-released version, if there is one
 
@@ -117,6 +130,7 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 - The custom trigger is the same.
 - Excluded for:
   - Macs in any of the excluded groups
+  - Macs not in any of the target groups
   - Macs in the server's "forced_exclusions" groups
   - Macs that are frozen for the title
 
@@ -150,6 +164,7 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 - Excluded for
   - Macs with the title already installed
   - Macs in any of the excluded groups
+  - Macs not in any of the target groups
   - Macs in the server's "forced_exclusions" groups
   - Macs that are frozen for the title
 
@@ -158,6 +173,7 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 - Named 'xolo-_title_-_version_-manual-install'
 - Excluded for
   - Macs in any of the excluded groups
+  - Macs not in any of the target groups
   - Macs in the server's "forced_exlusions" groups
   - Macs that are frozen for the title
 - NOT excluded for Macs with the title installed
@@ -178,6 +194,7 @@ This policy is only created when a new pkg is re-uploaded for a version. It allo
 - Trigger: checkin, frequency once-per-computer, retry on fail at next checkin up to 5 times
 - Excluded for
   - Macs in any of the excluded groups
+  - Macs not in any of the target groups
   - Macs in the server's "forced_exlusions" groups
   - Macs that are frozen for the title
 
@@ -186,5 +203,6 @@ This policy is only created when a new pkg is re-uploaded for a version. It allo
 - Named 'xolo-_title_-_version_'
 - Excluded for
   - Macs in any of the excluded groups
+  - Macs not in any of the target groups
   - Macs in the server's "forced_exlusions" groups
   - Macs that are frozen for the title

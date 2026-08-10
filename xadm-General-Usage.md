@@ -24,7 +24,14 @@ The global options affect the overall behavior of xadm. The command options are 
     - [Using a two-line version script that reads a file](#using-a-two-line-version-script-that-reads-a-file)
     - [Using an executable deployed by your title](#using-an-executable-deployed-by-your-title)
 - [Self Service](#self-service)
-- [Limiting visibility](#limiting-visibility)
+  - [Initial Installation](#initial-installation)
+  - [Updates](#updates)
+- [Pilot, Release, Excluded and Target Groups](#pilot-release-excluded-and-target-groups)
+  - [Summary](#summary)
+    - [Pilot Groups](#pilot-groups)
+    - [Release Groups](#release-groups)
+    - [Excluded Groups](#excluded-groups)
+    - [Target Groups](#target-groups)
 - [Re-uploading .pkg files](#re-uploading-pkg-files)
 
 <!-- /TOC -->
@@ -189,26 +196,111 @@ echo "<result>$res</result>"
 
 ## Self Service
 
-Xolo titles can be set to appear in Self Service, in a given category and with a specified icon.
+### Initial Installation
 
-When this is set, only the _released_  version appears, and it is available to all managed Macs that are not members of an excluded group.
+Titles can be made to appear in Self Service for initial installtion using `xadm`, in a specific Category and with an icon. The title's description and display-name are also shown in Self Service.
 
-Pilot, skipped, and deprecated versions never appear in Self Service.
+This is done using the `--self-service` option to `xadm add-title` or `xadm edit-title`. If not already set, you must provide a `--self-service-category` and should provide a `--self-service-icon`.
 
-- If a version has any defined --pilot-groups, they will get the version automatically
-- To install a pilot, deprecated, or skipped version on any other managed Macs, use `xadm deploy`  or ssh to the machine and use `sudo xolo install`
+When a title is configured to be in Self Service, only the currently-released version is availble. If no versions are released yet, it won't appear in Self Service.
+
+It will be visible to all computers that are not excluded, so if you need to limit who can see it, be sure to use `--excluded-groups` for all who should not see it, or use `--target-groups` to limit who can see it.
+
+Initial installation (or re-installation) via Self Service is not available to titles with their `--release-groups` set to `all`.  See [Releasing to all computers](#releasing-to-all-computers)
+
+### Updates
+
+Titles can take the `--self-service-updates` boolean option. This affects whether new versions pushed out via Patch Policies appear in Self Service or not. This setting is independent of the `--self-service` option (see above). Unlike that setting, this can be set when the release-group is 'all'.
+
+By default this is false, Patch Policies for versions will be set to 'Install Automatically'.
+
+If set to true, Patch Policies for versions will be set to 'Make Available in Self Service' and the version will appear in the Updates section of Self Service when available. 
+
+The update won't happen until the user clicks a button, or the 7-day deadline passes. Notifications will be displayed daily.
+
+When installing automatically, or when the Self Service deadline passes, the update will happen at the checkin after the next recon. If the version has any KillApps, the user will be prompted to quit them, with a grace period of 15 minutes before the update starts.
+
+Any Self Service icon uploaded for the title will be used for its versions. If needed, upload one for the title with 'xadm edit-title `--self-service-icon /path/to/image/file'` (the title itself doesn't need to be in Self Service)
+
+For overall simplicity, some related values are hard-coded into Xolo:
+
+- When via Self Service:
+  - Install Button Text: 'Update'
+  - Notifications: Via Self Service and Notification Center
+  - Notification Frequency: 24 hours
+  - Update Deadline: 7 days
+
+- When Automatic, or the deadline passes:
+  - Grace Period: 15 minutes
+  - Alert Subject: 'Important'
+  - Alert Message: '$APP_NAMES will quit in $DELAY_MINUTES minutes so that $SOFTWARE_TITLE can be updated. Please save anything you are working on and quit the app(s).'
+
+You are welcome to manually change these in the Xolo-maintained Patch Policy, but remember:
+- Manual changes will not carry over to the next version
+- When a version is 'repaired' it will be reset to these default vaules.
+
+While we may implement server-side settings to configure these values for all of Xolo, it is unlikely we'll implement them at the level of each version. 
 
 [Top](#general-usage-tips-for-xadm)
 
-## Limiting visibility
 
-Versions in Xolo are installable on all computers that are not excluded via an excluded-group. This means they can be installed on any non-excluded mac using `xadm deploy` or `sudo xolo install` or Self Service, if configured for it.
+## Pilot, Release, Excluded and Target Groups
 
-If you want to limit which machines it can be installed on, you must use a Jamf Computer Group (Smart or Static) to define the computers that should _NOT_ be able to install it, and use that as an excluded group. 
+### Summary
 
-Static groups are just manually maintained lists of computers. Smart groups are dynamic lists based on defined criteria - members are computers that meet the criteria.
+- Pilot and Release groups specify which computers will get things installed _automatically_, and when.
+- Excluded and Target groups specify which computers can even see that a title is available in Xolo.
+  - See also [Freezing and Thawing](#freezing-and-thawing)
 
-Its good practice to use standardized names when creating groups in Jamf, just so all Jamf administrators will know why the group exists. When creating Jamf computer groups for xolo exclusions, please name them along the lines of: `xolo-[title]-exclusions`.
+#### Pilot Groups
+
+Versions can be configured with one or more 'pilot-groups', Jamf computer groups that will automatically have the version installed or updated as soon as you've created it, before you release it. You can use different groups for different versions.
+
+By default, a new version will inherit the pilot groups from the previous verson, or use those defined for the title as a whole.
+
+This can be useful if you have multiple simultaneous branches of development for your software, and want to test them on different groups of Macs at the same time.
+
+When a new version is added, and its status is pilot, the scope-target of the initial auto-install policy is set to the pilot group(s). For those with the title already installed, the scope targets of the patch policy is also set to the pilot group(s). Macs in these groups should get the new version at the next checkin.
+
+The pilot groups only define which Macs will get the new version _automatically_ and immediately. It can be manually installed for piloting on any Mac that isn't excluded, using either `xadm deploy [title] [version] [computer ...]` from your own Mac, or `sudo xolo install [title] [version]` on the desired Mac.
+
+#### Release Groups
+
+Release groups can be assigned per title. Release groups define computers that will have the _initial installation_ of the current-release of a title happen automatically.
+
+When a version is released, the scope-target of the initial auto-install policy is changed to the release group(s). Macs in these groups that do not already have the title installed should get it at the next checkin.
+
+The release groups only affect the _automatic_ initial installation of the released version a title. All computers that are not excluded can have any version of any title manually installed via `xadm deploy` or `sudo xolo install`
+
+For those with the title already installed the release group doesn't matter. Upon release, the scope targets of the patch policy is set to all computers, meaning all non-excluded computers with an older version installed will get the update. Macs running newer, pilot versions should be unaffected. This happens regardless of the release groups.
+
+#### Excluded Groups
+
+Excluded groups can be assigned per title. 
+
+Computers in these groups will never have any version of the title installed via the Xolo-maintained policies. The title is not accessible to members of these groups; the groups are part of the Jamf scope-exclusions for all Jamf objects related to the title.
+
+It will not be available for manual or self service installation. 
+
+In addition to the excluded groups defined per title, the Xolo server can be configured with a single group that is always excluded from everything in Xolo. 
+
+Computers that are 'frozen' for a title are also excluded from all policies related to the title (see [Freezing and Thawing](#freezing-and-thawing) below). 
+
+- 'Freezing' is exclusion for individual computers
+- 'Exclusion' is freezing for computer groups
+
+#### Target Groups
+
+Target groups can be assigned per title. They are the opposite of excluded groups.
+
+ONLY computers in these groups will ever be able to see the title via the Xolo-maintained policies. The title is only accessible to members of these groups. This allows defining a small-ish group of computers as the only ones for which the title can be installed or updated, as opposed to a large-ish group that contains computers NOT allowed to access the title.
+
+A special smart-group is maintained that contains computers NOT in the target-groups. That smart-group is part of the Jamf scope-exclusions for all Jamf objects related to the title.
+
+The reason for this process is two-fold:
+
+- Using these groups as scope-targets would interfere with how Xolo implements 'release-groups' (see above)
+- We really want to use these groups as scope-limitations, but Jamf doesn't allow using computer groups as limitations.
 
 [Top](#general-usage-tips-for-xadm)
 
