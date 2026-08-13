@@ -11,13 +11,13 @@ In Jamf Pro, it maintains:
 - 4 objects for Xolo itself
   - 1 category, 1 package, 2 policies
 
-- 3-7 objects for each title
-  - 1-2 smart groups, 1 static group, 1-3 policies, 0-1 script
+- 4-9 objects for each title
+  - 1-2 smart groups, 1 static group, 1-3 policies, 0-1 script, 1 patch title, 0-1 patch ext. attribute, 
 
 - 4-6 objects for each version of a title
   - 1 package, 0-1 smart-group, 2-3 policies, 1 patch-policy
 
-This means that if you have 300 titles in Xolo, each with 3 versions (one deprecated, one released, one in pilot), Xolo will maintain a minimum of 4504 objects in Jamf, and up to 7504 objects
+This means that if you have 300 titles in Xolo, each with 3 versions (one deprecated, one released, one in pilot), Xolo will maintain a minimum of 4804 objects in Jamf, and up to 8104 objects
 
 Note that while Xolo maintains titles and versions in the Title Editor, and packages, patches, and policies in Jamf Pro , it doesn't manage everything that might exist in on those servers. Xolo only knows about a title or a version if it's been created by xolo. 
 
