@@ -78,6 +78,7 @@ C = Create, R = Read, U = Update, D = Delete
 | Scripts | CRUD |
 | Smart Computer Groups | CRUD |
 | Static Computer Groups | CRUD |
+| Users | R |
 
 #### Action Permissons
 
