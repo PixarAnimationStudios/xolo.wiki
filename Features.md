@@ -10,6 +10,7 @@ In no particular order...
 - [Package Signing](#package-signing)
   - [Don't forget to Sign Your Apps!](#dont-forget-to-sign-your-apps)
 - [Limiting visibility](#limiting-visibility)
+  - [Excluded vs Frozen](#excluded-vs-frozen)
 - [Releasing to all computers](#releasing-to-all-computers)
 - [Self Service](#self-service)
 - [Freezing and Thawing](#freezing-and-thawing)
@@ -36,6 +37,7 @@ In no particular order...
     - [Configure xoloserver to use AutoPkg](#configure-xoloserver-to-use-autopkg)
     - [Configure a Title to use AutoPkg](#configure-a-title-to-use-autopkg)
 - [Subscribed and AutoPkg Together or Not](#subscribed-and-autopkg-together-or-not)
+  - [Auto-releasing](#auto-releasing)
 
 <!-- /TOC -->
 
@@ -80,7 +82,7 @@ Titles in Xolo can be installed and updated on all computers that are not exclud
 Excluded macs are:
 - Any members of the `--excluded-groups` for a title
 - Any NON-members of the `--target-groups` for a title
-- Any frozem Macs
+- Any frozen Macs
 - Any member of the `forced_exclusion` group defined on the Xolo server
 
 This means they can be installed on non-excluded macs using `xadm deploy` or `sudo xolo install` or Self Service, if configured for it, and they will be automatically updated if any version of the title is installed.
@@ -88,6 +90,14 @@ This means they can be installed on non-excluded macs using `xadm deploy` or `su
 If you want to limit which machines it can be installed on, you must use one or more Jamf Computer Groups (Smart or Static) to define the computers that should (target-groups) or should NOT (excluded-groups) have access to the title.
 
 Its good practice to use standardized names when creating groups in Jamf, just so all Jamf administrators will know why the group exists. When creating Jamf computer groups for xolo exclusions, please name them along the lines of: `xolo-[title]-custom-exclusions` or `xolo-[title]-custom-targets`. The word 'custom' can indicate that these groups are not maintained by xolo itself, even tho they start with 'xolo-[title]'.
+
+### Excluded vs Frozen
+
+Freezing a computer has exactly the same effect as that computer being in an 'excluded-group' (or NOT in a target-group).  But why have two ways to do the same thing?
+
+Excluded and Target groups are intended for long-term scoping of the title. While individual computers may join or leave such a group, the group as a whole always defines the title's visibility.
+
+Freezing is intended for more short-term / one-off usage, when specific machines should be 'frozen' to whatever version they currently have installed (including 'not installed at all'). This is useful for developers who may have certain users that need to stay on an older version of their title for a short while, while not preventing other users from getting the latest and greatest.
 
 
 [ [ToC](#toc) ]
@@ -418,6 +428,20 @@ Subscribed titles and AutoPkg are separate-but-related features. They will often
 |---|---|---|
 | __Managed Titles__ | This is the 'normal' kind of xolo title. Versions are added with `xadm add-version` and either then, or later with `edit-version` , someone must use `--pkg-to-upload` to provide a .pkg for the version.  | Versions must still be added with `xadm add-version` but when that happens, the package for the version will be automatically acquired by the server using AutoPkg. If there are problems with the AutoPkg process, a pkg can be manually re-uploaded with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` |
 | __Subscribed Titles__ | When xoloserver learns that a new version is available, it will automatically do the equivalent of `xadm add-version` and will send notifications and emails telling someone to acquire an appropriate .pkg and upload it with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` | When xoloserver learns that a new version is available, it will automatically do the equivalent of xadm add-version and when that happens, the package for the version will be automatically acquired by the server using AutoPkg. Notifications will be sent saying that the new version is available for pilot. (Releasing of versions is never automated, nor should you ever automate it!) |
+
+### Auto-releasing
+
+**WARNING** Be sure you trust the output of your AutoPkg recipes before enabling Auto-Releasing for a title.
+
+If a title is both subscribed, and uses AutoPkg, then you can specify an `--auto-release-delay X`, where X is some number of days between the appearance of a new version, and it being automatically released, as if someone did `xadm release title version`.
+
+Setting this to 7 means that a week after a new version appears as a pilot, it will automatically be released. The delay period should be used for piloting the version, either automatically using pilot-groups, or manually. **USE WITH CAUTION**
+
+Setting it to zero means that new versions will be released at the next nightly auto-release task. This means you probably won't have a chance to pilot it. **USE WITH EXTREME CAUTION**
+                                     
+To unset, meaning versions are never auto-released, use 'none'
+                                     
+Auto-release happens during the server's nightly maintenance between 2-3am.
 
 
 [ [ToC](#toc) ]
