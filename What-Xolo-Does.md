@@ -67,7 +67,7 @@ Managed titles and versions (called 'patches' in the Title Editor) are maintaine
 - requirement criteria (identifying macs with any version installed)
   - based on App bundle info or Extension Attribute
  - A 'stub' version '0.0.0x0' which is never installed anywhere
-   - It is used to 'activate' the title in Jamf Pro immediately when created, before any 'real'versions are added.
+   - It is used to 'activate' the title in Jamf Pro immediately when created, before any 'real' versions are added.
    - This makes the functioning of Xolo much more stable, due to the disconnect between Jamf Pro and the Title Editor
 
 ### For each Version/Patch of a Managed Title:
@@ -87,8 +87,8 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 - A Jamf Package object that installs a JSON file of data about all known Xolo titles and versions, for use by `xolo` on managed Macs
   - Named 'xolo-client-data', filename 'xolo-client-data.pkg'
   - The .pkg is updated and re-deployed whenever a title or version changes
-  - `xolo`  uses this for access to title and version info without having to reach out to a server.
-    - Accessing a server from all managed Macs requires credentials, opening potential security issues. Best to do it as little as possible.
+  - `xolo` uses this for access to title and version info without having to reach out to a server of some kind.
+    - Accessing such a server from all managed Macs requires deploying credentials, opening potential security issues. Best to do it as little as possible.
 
 - Two policies that install the package of client data
   - One named 'xolo-client-data'
@@ -105,12 +105,13 @@ Xolo maintains many objects in Jamf Pro in order to provide both manual and auto
 #### If the title uses a "version script" (Patch Extension Attribute) to identify installed versions
 
 - Auto-accepts (optionally) the Patch Extension Attribute (version script) from the Title Editor
-  - Only for managed titles.  For subscribed titles, a human must accept any Patch Extension Attributes
+  - Only for managed titles. For subscribed titles, a human must accept any Patch Extension Attributes
 
 #### A smart group of Macs with any version installed
 
 - Named 'xolo-_title_-installed'
-- Used as a scope exclusion for initial install policies
+- Used as a scope exclusion for automatic initial install policies
+  - Manual/SelfService initial isntall policies do not have this exclusion, so that versions can be re-installed.
 - Uses the "Patch Reporting Display-Name" criterion
 
 #### If the title has 'target-groups'

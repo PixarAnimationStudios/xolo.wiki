@@ -6,7 +6,7 @@ This code shows how you can automate building a distribution package and adding 
 
 
 ```shell
-# Copyright 2025 Pixar
+# Copyright 2026 Pixar
 #
 #    Licensed under the terms set forth in the LICENSE.txt file available at
 #    at the root of the Xolo project.

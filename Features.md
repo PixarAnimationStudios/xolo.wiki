@@ -325,7 +325,7 @@ Create a Webhook in Jamf Pro that will send notifications to the xolo server whe
 
   - Set the Webhook Event to `PatchSoftwareTitleUpdated`
 
-    Its OK if you have other webhooks configured with that event, Jamf Pro will honor all of them, and the Xolo server will ignore events for titles it doen't know about.
+    Its OK if you have other webhooks configured with that event, Jamf Pro will honor all of them, and the Xolo server will ignore events for titles it doesn't know about.
 
 <br/>
 
@@ -347,7 +347,7 @@ Use `xadm add-title` like normal, but:
 
 - Provide `--subscribed`, `--patch-source <name>`, and `--title-id <id>`
 - Do not provide `--display-name`, `--publisher`, `--app-name`, `--app-bundle-id`, or `--version-script`
-  - These values come from tjhe patch source
+  - These values come from the patch source
 - Provide a `--description` and all other values as normal.
 
 __NOTE__: Subscribed titles cannot be changed into managed titles, and vice versa.
@@ -427,7 +427,7 @@ Subscribed titles and AutoPkg are separate-but-related features. They will often
 | | Uploaded Pkgs | AutoPkg Pkgs |
 |---|---|---|
 | __Managed Titles__ | This is the 'normal' kind of xolo title. Versions are added with `xadm add-version` and either then, or later with `edit-version` , someone must use `--pkg-to-upload` to provide a .pkg for the version.  | Versions must still be added with `xadm add-version` but when that happens, the package for the version will be automatically acquired by the server using AutoPkg. If there are problems with the AutoPkg process, a pkg can be manually re-uploaded with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` |
-| __Subscribed Titles__ | When xoloserver learns that a new version is available, it will automatically do the equivalent of `xadm add-version` and will send notifications and emails telling someone to acquire an appropriate .pkg and upload it with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` | When xoloserver learns that a new version is available, it will automatically do the equivalent of xadm add-version and when that happens, the package for the version will be automatically acquired by the server using AutoPkg. Notifications will be sent saying that the new version is available for pilot. (Releasing of versions is never automated, nor should you ever automate it!) |
+| __Subscribed Titles__ | When xoloserver learns that a new version is available, it will automatically do the equivalent of `xadm add-version` and will send notifications and emails telling someone to acquire an appropriate .pkg and upload it with `xadm edit-version <title> <version> --pkg-to-upload /path/to/local/installer.pkg` | When xoloserver learns that a new version is available, it will automatically do the equivalent of xadm add-version and when that happens, the package for the version will be automatically acquired by the server using AutoPkg. Notifications will be sent saying that the new version is available and if/when it will be auto-released |
 
 ### Auto-releasing
 

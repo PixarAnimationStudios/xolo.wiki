@@ -6,7 +6,6 @@
   - [What Xolo isn't](#what-xolo-isnt)
     - [Jamf's App Installers](#jamfs-app-installers)
     - [Jamf Auto Update](#jamf-auto-update)
-    - [Automatic retrieval of 3rd party software packages.](#automatic-retrieval-of-3rd-party-software-packages)
 - [History](#history)
   - [depot and d2](#depot-and-d2)
   - [PuppyTime!](#puppytime)
@@ -15,6 +14,7 @@
   - [Jamf's Patch Management](#jamfs-patch-management)
   - [The world stops for years](#the-world-stops-for-years)
   - [Age creeps in](#age-creeps-in)
+  - [Farewell d3, hello Xolo](#farewell-d3-hello-xolo)
 - [Components](#components)
   - [xadm](#xadm)
   - [xoloserver](#xoloserver)
@@ -63,24 +63,13 @@ Similiar to App Installers, Auto Update provides deployment and management from 
 
 Also `xolo` on managed Macs is just a single straightforward zsh script, wrapping around the `jamf policy` command.
 
-####  Automatic retrieval of 3rd party software packages.
-
-Xolo's initial release makes no attempt to automatically search and retrieve newly-available patches or updates from the internet. It works with packages you provide or create, be they in-house or 3rd party.
-
-In version 2, we plan to implement this feature using:
--  Non-xolo patch sources and the PatchSoftwareTitleUpdated webhook event
-  - Title Editor titles not managed by Xolo
-  - Titles from the Jamf App Catalog via the Jamf Pro Built-in Patch Source 
-  - Titles from any other patch source
-- A tool like [AutoPkg](https://autopkg.github.io/autopkg/)
-
 [(top)](#welcome)
 
 
 ## History
 
 ### depot and d2
-Over 30 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
+Over 35 years ago, Pixar's original NFS-based software deployment system for Unix workstations was called "depot". When it had outgrown itself, a replacement based on RPM packages was created and called "depot2", or "d2" for short. When Mac OS X arrived at Pixar in 2002, the Mac team adopted many of the Linux team's existing tools, including d2. 
 
 ### PuppyTime!
 d2 was useful as far it went, but Macs aren't Linux, and d2 couldn't handle the installation of .pkg's, especially those requiring a reboot. To deal with those, Pixar's Mac team created PuppyTime! - a system that could install .pkgs from a server, and if they needed a reboot, would queue them to be installed at the next logout. 
@@ -112,6 +101,9 @@ Then in 2020 the world had this little 3+ year-long hiccup called Covid-19. Due 
 ### Age creeps in
 By 2024 d3 was starting to show its age, espcially since Jamf Patch had matured and there were now various unrelated Jamf features only available to cloud-bsed Jamf instances. It was time to really focus on the rewrite, and to spur us along, we gave it a new name: Xolo.
 
+### Farewell d3, hello Xolo
+Xolo went live at Pixar in August of 2025, running alongside d3. We then started the long process of migrating (or abandoning) the over 300 titles we had in d3.  That project took a full year, and d3 was fully retired on August 10th, 2026.
+
 [(top)](#welcome)
 
 
@@ -128,7 +120,7 @@ Xolo is made of three parts:
 - Automated installation to a wider group for general release
 - Optional Self Service availability of the released version
 - Manual installation of pilot, released, or deprecated versions via MDM
-- Freezing computers or groups to specific versions of a title
+- Freezing individual computers to specific versions of a title
 - View the changelog for a Title and all of its versions
 - Viewing patch reports for titles and versions
 - All list, info, and report output is optionally available as JSON
